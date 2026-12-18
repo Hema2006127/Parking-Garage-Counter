@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عرض الجراج الذكي</title>
+<meta name="claude:search" content="Interactive Arabic guide to an Arduino smart parking garage counter project. A live simulator shows cars entering and leaving through servo barriers, with ultrasonic distance sliders, a 16x2 LCD, traffic-light LEDs, buzzer sounds, a clickable 4x4 keypad with a password-protected admin menu and a serial log. It also holds a step-by-step demo script for the project defense, a test checklist, the bonus features and expected examiner questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=VT323&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1d2024;--bg2:#262a30;--bg3:#30353c;--ink:#f2f2ee;--mute:#b5b9bf;--line:#454b53;--yel:#ffc72c;--blue:#2f6fe4;--red:#ff4d3d;--grn:#2fd06b;--amb:#ffb400}
+:root[data-theme=light]{color-scheme:light;--bg:#f4f1e8;--bg2:#ffffff;--bg3:#ebe6d8;--ink:#1d2024;--mute:#565b62;--line:#cfc8b6;--yel:#b88600;--blue:#1d56c4;--red:#d42a1c;--grn:#118a43}
+@media(prefers-color-scheme:light){:root:not([data-theme]){color-scheme:light;--bg:#f4f1e8;--bg2:#ffffff;--bg3:#ebe6d8;--ink:#1d2024;--mute:#565b62;--line:#cfc8b6;--yel:#b88600;--blue:#1d56c4;--red:#d42a1c;--grn:#118a43}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Cairo,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.15;margin:0 0 6px;font-weight:800}
+h2{font-size:clamp(26px,3.2vw,38px);line-height:1.2;margin:0 0 14px;font-weight:800}
+h3{font-size:20px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--yel)}
+code,.mono{font-family:"Overpass Mono",Consolas,monospace;font-size:14px;direction:ltr;unicode-bidi:isolate}
+code{background:var(--bg3);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+.lead{color:var(--mute);font-size:17px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--bg2);border-block:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:999px;background:var(--bg3);font-weight:600;font-size:15px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--yel);color:#1d2024}
+@media(max-width:900px){nav.scroll{position:static}}
+header.band{background:var(--bg);padding-bottom:18px}
+.hero{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:980px){.hero{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px}
+svg#scene{width:100%;height:auto;display:block;border-radius:12px;direction:ltr}
+.ctrls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
+@media(max-width:600px){.ctrls{grid-template-columns:minmax(0,1fr)}}
+.wk{background:#1f1f1f;color:#e8e8e8;border-radius:10px;padding:10px 12px;border:1px solid #3a3a3a;direction:ltr}
+.wk label{display:flex;justify-content:space-between;font:600 14px "Overpass Mono",monospace}
+.wk .who{font-family:Cairo,sans-serif;direction:rtl;font-size:14px;color:#ffc72c}
+input[type=range]{width:100%;height:44px;accent-color:#ffc72c}
+button{font:600 15px Cairo,sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg3);color:var(--ink);cursor:pointer}
+button.pri{background:var(--yel);color:#1d2024;border-color:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.lcd{background:#2d3a12;border:10px solid #0d5a26;border-radius:8px;padding:8px 10px;direction:ltr}
+.lcd div{font:30px/1 VT323,monospace;color:#d9f56b;background:#5f7f17;letter-spacing:2px;white-space:pre;padding:4px 6px;overflow:hidden}
+.lcd div+div{margin-top:4px}
+.dev{display:grid;gap:12px}
+.leds{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.led{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}
+.led i{width:24px;height:24px;border-radius:50%;background:#3b3f45;border:2px solid #555;display:inline-block}
+.led.on.g i{background:#2fd06b;box-shadow:0 0 14px #2fd06b}
+.led.on.y i{background:#ffd21f;box-shadow:0 0 14px #ffd21f}
+.led.on.r i{background:#ff4d3d;box-shadow:0 0 14px #ff4d3d}
+.bz{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.bz i{width:26px;height:26px;border-radius:50%;background:#111;border:3px solid #444;display:inline-block}
+.bz.on i{border-color:var(--yel);box-shadow:0 0 0 6px rgba(255,199,44,.25)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
+.stats b{display:block;font-size:26px;line-height:1.1}
+.stats span{font-size:13px;color:var(--mute)}
+.log{background:#111417;color:#cfe8d0;border-radius:10px;height:190px;overflow:auto;padding:8px 10px;font:13px/1.5 "Overpass Mono",Consolas,monospace;direction:ltr;text-align:left;margin:0}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:#3b3f45;padding:12px;border-radius:12px;direction:ltr;max-width:300px}
+.kp button{background:#3d82d6;color:#fff;border:2px solid #c9d3df;font:700 20px Overpass,Cairo,sans-serif;min-height:48px;padding:0}
+.kp button.f{background:#e5413b}
+.kp button:active{transform:translateY(1px)}
+.keys{display:flex;flex-wrap:wrap;gap:6px;direction:ltr;justify-content:flex-end}
+.keys kbd{background:#3d82d6;color:#fff;border-radius:6px;padding:2px 10px;font:700 16px Overpass,sans-serif}
+.keys kbd.f{background:#e5413b}
+.note{font-size:13px;color:var(--mute)}
+.band.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.steps{display:grid;gap:10px;counter-reset:s;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--bg3);border-radius:12px;padding:12px}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--yel);color:#1d2024;font-weight:800;display:grid;place-items:center;font-size:18px}
+.steps li p{margin:0}
+.say{color:var(--mute);font-size:15px;margin-top:4px!important}
+.say::before{content:"قول: ";color:var(--yel);font-weight:700}
+.time{float:left;font-size:13px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:800px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.feat{background:var(--bg3);border-radius:12px;padding:14px}
+.feat h3{color:var(--yel)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;margin-inline-start:6px;vertical-align:middle}
+.ok{background:rgba(47,208,107,.18);color:var(--grn)}
+.wait{background:rgba(255,180,0,.18);color:var(--amb)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+td input[type=checkbox]{width:24px;height:24px;accent-color:#2fd06b}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;direction:ltr;justify-content:flex-end}
+.flow span{background:var(--bg3);border-radius:8px;padding:6px 12px;font:600 14px "Overpass Mono",monospace}
+.flow .ar{background:none;padding:0;color:var(--yel)}
+.flow .bad{background:rgba(255,77,61,.18);color:var(--red)}
+details{background:var(--bg3);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:700;font-size:17px;min-height:32px}
+details p{margin-top:8px}
+.big{font-size:44px;font-weight:800;line-height:1;color:var(--grn)}
+.kpis{display:flex;gap:28px;flex-wrap:wrap;margin:8px 0 16px}
+.kpis div span{display:block;font-size:14px;color:var(--mute)}
+footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <h1>عرض نظام الجراج الذكي</h1>
+  <p class="lead">جرّب المشروع كله هنا قبل المناقشة. المحاكي ده بيشتغل بنفس قواعد الكود اللي على الأردوينو بالظبط. حرّك شريط المسافة زي ما هتعمل في Wokwi، أو استخدم الأزرار الجاهزة.</p>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="أقسام الصفحة">
+ <a href="#sim">المحاكي</a>
+ <a href="#wokwi">التشغيل في Wokwi</a>
+ <a href="#demo">سيناريو المناقشة</a>
+ <a href="#tests">الاختبارات</a>
+ <a href="#extras">الحاجات الزيادة</a>
+ <a href="#admin">الكيباد والباسورد</a>
+ <a href="#how">إزاي بيشتغل</a>
+ <a href="#qa">أسئلة الدكتور</a>
+</nav>
+
+<!-- ======================= SIMULATOR ======================= -->
+<section class="band" id="sim">
+ <div class="wrap hero">
+  <div class="panel">
+   <svg id="scene" viewBox="0 0 800 420" role="img" aria-label="جراج من فوق فيه مدخل ومخرج وبوابتين وأماكن ركن">
+    <defs>
+     <g id="car">
+      <rect x="0" y="-17" width="66" height="34" rx="9" fill="currentColor"/>
+      <rect x="40" y="-13" width="14" height="26" rx="4" fill="#bfe3ff" opacity=".85"/>
+      <rect x="10" y="-13" width="12" height="26" rx="4" fill="#bfe3ff" opacity=".6"/>
+      <rect x="60" y="-15" width="5" height="7" rx="2" fill="#fff6c9"/>
+      <rect x="60" y="8" width="5" height="7" rx="2" fill="#fff6c9"/>
+     </g>
+    </defs>
+    <rect width="800" height="420" fill="#2b2f34"/>
+    <!-- lot -->
+    <rect x="470" y="14" width="316" height="392" rx="10" fill="#33383e" stroke="#ffc72c" stroke-width="3" stroke-dasharray="2 0"/>
+    <text x="628" y="40" fill="#ffc72c" font-size="18" font-family="Cairo" text-anchor="middle" font-weight="800">P  منطقة الركن</text>
+    <g id="slots"></g>
+    <!-- lanes -->
+    <rect x="0" y="62" width="470" height="96" fill="#24272b"/>
+    <rect x="0" y="262" width="470" height="96" fill="#24272b"/>
+    <line x1="0" y1="62" x2="470" y2="62" stroke="#ddd" stroke-width="3"/>
+    <line x1="0" y1="158" x2="470" y2="158" stroke="#ddd" stroke-width="3"/>
+    <line x1="0" y1="262" x2="470" y2="262" stroke="#ddd" stroke-width="3"/>
+    <line x1="0" y1="358" x2="470" y2="358" stroke="#ddd" stroke-width="3"/>
+    <text x="110" y="198" fill="#ffc72c" font-size="20" font-family="Cairo" font-weight="800" text-anchor="middle">مدخل ←</text>
+    <text x="110" y="244" fill="#ffc72c" font-size="20" font-family="Cairo" font-weight="800" text-anchor="middle">→ مخرج</text>
+    <text x="360" y="210" fill="#b5b9bf" font-size="14" font-family="Cairo" text-anchor="middle">الحساس بيقيس المسافة لأول عربية قدامه</text>
+    <!-- entrance gear -->
+    <g id="sIn" transform="translate(214 48)">
+     <rect x="-14" y="-10" width="30" height="20" rx="3" fill="#1d5fc9"/>
+     <circle cx="-5" cy="0" r="6" fill="#ccc"/><circle cx="8" cy="0" r="6" fill="#ccc"/>
+     <path class="wave" d="M-24 -10 Q-34 0 -24 10" stroke="#ffc72c" stroke-width="3" fill="none" opacity="0"/>
+     <text x="0" y="-16" fill="#ddd" font-size="12" text-anchor="middle" font-family="Cairo">حساس الدخول</text>
+    </g>
+    <circle cx="240" cy="62" r="9" fill="#888"/>
+    <line id="armIn" x1="240" y1="62" x2="240" y2="156" stroke="#ff4d3d" stroke-width="9" stroke-linecap="round" style="transform-origin:240px 62px;transition:transform .6s ease"/>
+    <!-- exit gear -->
+    <g id="sOut" transform="translate(266 372)">
+     <rect x="-15" y="-10" width="30" height="20" rx="3" fill="#1d5fc9"/>
+     <circle cx="-7" cy="0" r="6" fill="#ccc"/><circle cx="6" cy="0" r="6" fill="#ccc"/>
+     <path class="wave" d="M24 -10 Q34 0 24 10" stroke="#ffc72c" stroke-width="3" fill="none" opacity="0"/>
+     <text x="0" y="26" fill="#ddd" font-size="12" text-anchor="middle" font-family="Cairo">حساس الخروج</text>
+    </g>
+    <circle cx="240" cy="358" r="9" fill="#888"/>
+    <line id="armOut" x1="240" y1="358" x2="240" y2="264" stroke="#ff4d3d" stroke-width="9" stroke-linecap="round" style="transform-origin:240px 358px;transition:transform .6s ease"/>
+    <!-- live cars controlled by the sliders -->
+    <use id="carIn" href="#car" style="color:#3d8bff" visibility="hidden"/>
+    <use id="carOut" href="#car" style="color:#f08a24" visibility="hidden"/>
+    <g id="ghosts"></g>
+   </svg>
+
+   <div class="ctrls">
+    <div class="wk">
+     <div class="who">حساس الدخول (زي شريط Wokwi)</div>
+     <label for="dIn"><span>Distance</span><span id="dInV">400 cm</span></label>
+     <input type="range" id="dIn" min="2" max="400" value="400">
+     <div class="btns" dir="rtl"><button class="pri" id="bIn">عربية تدخل</button><button id="bInWait">عربية تقف عند الدخول</button></div>
+    </div>
+    <div class="wk">
+     <div class="who">حساس الخروج (زي شريط Wokwi)</div>
+     <label for="dOut"><span>Distance</span><span id="dOutV">400 cm</span></label>
+     <input type="range" id="dOut" min="2" max="400" value="400">
+     <div class="btns" dir="rtl"><button class="pri" id="bOut">عربية تخرج</button><button id="bBoth">دخول وخروج مع بعض</button></div>
+    </div>
+   </div>
+   <div class="btns">
+    <button id="bFill">املأ الجراج بسرعة</button>
+    <button id="bReset">ابدأ من الأول</button>
+    <button id="bSound" aria-pressed="true">الصوت: شغّال</button>
+   </div>
+   <p class="note">قاعدة الشريط: أقل من 50 سم = فيه عربية. أكتر من 70 سم = العربية مشيت. ما بين 50 و 70 الحالة ما بتتغيّرش.</p>
+  </div>
+
+  <div class="dev">
+   <div class="panel">
+    <h3>الشاشة LCD 16x2</h3>
+    <div class="lcd" aria-live="polite"><div id="lcd1"></div><div id="lcd2"></div></div>
+   </div>
+   <div class="panel">
+    <div class="leds">
+     <span class="led g" id="lG"><i></i>متاح</span>
+     <span class="led y" id="lY"><i></i>قرب يتملي</span>
+     <span class="led r" id="lR"><i></i>مليان</span>
+     <span class="bz" id="bz"><i></i>البازر</span>
+    </div>
+   </div>
+   <div class="panel stats">
+    <div><b id="kCur">0</b><span>جوّه</span></div>
+    <div><b id="kAv">10</b><span>فاضي</span></div>
+    <div><b id="kEn">0</b><span>دخلوا</span></div>
+    <div><b id="kEx">0</b><span>خرجوا</span></div>
+   </div>
+   <div class="panel">
+    <h3>الكيباد 4x4</h3>
+    <div class="kp" id="kp" role="group" aria-label="كيباد"></div>
+    <p class="note">ادخل الـ Admin بـ <b>A</b> وبعدين <b>1234</b> وبعدين <b>#</b>.</p>
+   </div>
+   <div class="panel">
+    <h3>Serial Monitor</h3>
+    <pre class="log" id="log" aria-live="off"></pre>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ======================= WOKWI ======================= -->
+<section class="band alt" id="wokwi">
+ <div class="wrap">
+  <h2>تشغيل المشروع الحقيقي في Wokwi</h2>
+  <div class="grid2">
+   <div>
+    <ol class="steps">
+     <li><div><h3>افتح فولدر المشروع في VS Code</h3><p>الفولدر <code>Parking Garage Counter</code> كله، مش ملف لوحده.</p></div></li>
+     <li><div><h3>اعمل Build</h3><p>اضغط <code>Ctrl+Shift+B</code>. لازم يظهر في الآخر <code>Sketch uses ... bytes</code>. لو ما عدّلتش الكود، تقدر تتخطّى الخطوة دي.</p></div></li>
+     <li><div><h3>شغّل المحاكاة</h3><p>افتح <code>diagram.json</code>، وبعدين <code>F1</code> ← <code>Wokwi: Start Simulator</code>. هتلاقي الشاشة كتبت WELCOME وبعدين <span class="mono">Parking: 00/10</span>، والـ LED الأخضر منوّر.</p></div></li>
+     <li><div><h3>"العربية" = شريط الحساس</h3><p>والمحاكاة شغّالة، دوس كليك على <b>الحساس الأزرق اللي فيه دايرتين</b>. هيظهر شريط Distance. لو نزّلته لـ 30 يبقى عربية وصلت، ولو رجّعته لـ 400 تبقى العربية عدّت.</p></div></li>
+     <li><div><h3>افتح Serial Monitor</h3><p>بيظهر تحت المحاكي، وبيطبع كل حاجة بتحصل، زي اللوج اللي في المحاكي فوق.</p></div></li>
+    </ol>
+   </div>
+   <div>
+    <h3>لو حاجة مش ظاهرة</h3>
+    <details open><summary>الشريط مش بيظهر لما أدوس على الحساس</summary><p>لازم المحاكاة تكون شغّالة الأول (العدّاد اللي فوق بيعدّ). دوس على جسم الحساس الأزرق نفسه، مش على السلوك. لو برضه ما ظهرش، صوّر الشاشة بعد الضغطة وابعتها.</p></details>
+    <details><summary>الشاشة LCD مش باينة أو مستخبية</summary><p>القطع متقاربة في الرسم، فالسلوك ممكن تيجي فوق الشاشة. تقدر تسحب أي قطعة بالماوس وتبعدها، والتوصيل مش بيتأثر. ممكن كمان تعمل zoom بعجلة الماوس.</p></details>
+    <details><summary>الشاشة فاضية أو مفيهاش كلام</summary><p>استنى ثانية. مكتبة الشاشة نفسها بتستنى ثانية كاملة وهي بتبدأ، وبعدها WELCOME بتظهر.</p></details>
+    <details><summary>Ctrl+Shift+B بيطلع خطأ</summary><p>الـ firmware متبني جاهز في فولدر <code>build</code>، فتقدر تشغّل المحاكاة على طول. لو عدّلت في الكود، اقفل VS Code وافتحه تاني وجرّب.</p></details>
+    <details><summary>العربية اتعدّت مرتين أو ما اتعدّتش</summary><p>استنى حوالي ثانيتين بين كل عربية والتانية. البوابة بتاخد ثانية عشان تقفل وثانية راحة قبل ما تستقبل عربية جديدة. ده مقصود عشان العربية الواحدة ما تتعدّش مرتين.</p></details>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ======================= DEMO SCRIPT ======================= -->
+<section class="band" id="demo">
+ <div class="wrap">
+  <h2>سيناريو المناقشة خطوة بخطوة (حوالي 8 دقايق)</h2>
+  <p class="lead">اعمل الخطوات دي بالترتيب في Wokwi. وأنت بتتمرّن، تقدر تعمل نفس الخطوات بالظبط في المحاكي اللي فوق.</p>
+  <ol class="steps" id="demoSteps"></ol>
+ </div>
+</section>
+
+<!-- ======================= TESTS ======================= -->
+<section class="band alt" id="tests">
+ <div class="wrap">
+  <h2>الاختبارات: المتوقع، وإزاي تعملها</h2>
+  <div class="kpis">
+   <div><div class="big">45/45</div><span>اختبار آلي نجح (المراحل 5 و 6 و 7 و 8)</span></div>
+   <div><div class="big" style="color:var(--yel)">11/11</div><span>من الاختبارات المطلوبة ليها اختبار آلي</span></div>
+  </div>
+  <p>علّم على كل اختبار تعمله بإيدك في Wokwi. العلامات بتتحفظ في المتصفح ده بس.</p>
+  <div class="scroll">
+   <table class="stack">
+    <thead><tr><th>تم</th><th>#</th><th>الاختبار</th><th>تعمل إيه في Wokwi</th><th>المتوقع</th><th>الحالة</th></tr></thead>
+    <tbody id="testRows"></tbody>
+   </table>
+  </div>
+  <h3 style="margin-top:20px">تشغيل الاختبارات الآلية قدام الدكتور</h3>
+  <p>الاختبارات دي بتشغّل ملف الـ <code>.hex</code> الحقيقي على avr8js، وده نفس محرّك المعالج اللي Wokwi مبني عليه، وكل اختبار بياخد حوالي دقيقتين:</p>
+  <pre class="log" style="height:auto">cd test/sim
+node phase5.test.js      # 15 tests: detection, counting, debounce, full, empty...
+node phase6.test.js      # 9 tests: barriers, LEDs, buzzer patterns
+node phase78.test.js     # 21 tests: keypad, password, admin menu, EEPROM, restart</pre>
+  <p class="note">ملحوظة أمانة: نماذج الحساس والشاشة في الاختبارات دي إحنا اللي كتبناها على حسب الـ datasheet، ومش هي نفس نماذج Wokwi. عشان كده لازم كمان التجربة اليدوية في Wokwi.</p>
+ </div>
+</section>
+
+<!-- ======================= EXTRAS ======================= -->
+<section class="band" id="extras">
+ <div class="wrap">
+  <h2>الحاجات الزيادة وإزاي تعرضها</h2>
+  <p class="lead">المطلوب الأساسي كان 3 حاجات: حساس عند الدخول، وحساس عند الخروج، وشاشة بتعرض الأماكن الفاضية، والسعة تكون قابلة للتغيير. كل اللي تحت ده زيادة.</p>
+  <div class="grid2" id="feats"></div>
+ </div>
+</section>
+
+<!-- ======================= ADMIN ======================= -->
+<section class="band alt" id="admin">
+ <div class="wrap">
+  <h2>الكيباد والباسورد: قائمة الـ Admin</h2>
+  <p>في Wokwi دوس بالماوس على أزرار الكيباد زي ما بتدوس على موبايل. والمحاكاة لازم تكون شغّالة. نفس الخطوات تقدر تجرّبها على الكيباد اللي في المحاكي فوق.</p>
+  <div class="grid2">
+   <div>
+    <h3>الدخول</h3>
+    <ol class="steps">
+     <li><div><div class="keys"><kbd class="f">A</kbd></div><p>الشاشة تكتب <span class="mono">ENTER PASSWORD</span>.</p></div></li>
+     <li><div><div class="keys"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd></div><p>الأرقام بتظهر نجوم <span class="mono">Pass: ****</span>، وكمان ما بتتطبعش في الـ Serial.</p></div></li>
+     <li><div><div class="keys"><kbd class="f">#</kbd></div><p>لو الباسورد صح هتظهر <span class="mono">ADMIN MENU (1-6)</span>، والسطر التاني بيلفّ على الاختيارات. لو غلط هتظهر <span class="mono">WRONG PASSWORD</span> ونغمة واطية.</p></div></li>
+    </ol>
+    <h3 style="margin-top:14px">أزرار عامة</h3>
+    <p><kbd class="mono">*</kbd> بيمسح آخر رقم، ولو مفيش أرقام بيرجع خطوة لورا. <kbd class="mono">#</kbd> بيأكّد. <kbd class="mono">D</kbd> بيقفل القائمة من أي مكان. ولو ما دستش على أي زرار لمدة 30 ثانية، القائمة بتقفل لوحدها.</p>
+   </div>
+   <div>
+    <h3>القائمة</h3>
+    <div class="scroll"><table class="stack">
+     <thead><tr><th>الزرار</th><th>بيعمل إيه</th><th>مثال</th></tr></thead>
+     <tbody id="menuRows"></tbody>
+    </table></div>
+    <p class="note">البوابات بتفضل شغّالة والعربيات بتتعدّ عادي وانت جوّه القائمة.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ======================= HOW ======================= -->
+<section class="band alt" id="how">
+ <div class="wrap">
+  <h2>الفكرة من جوّه: كل بوابة عبارة عن State Machine</h2>
+  <p>كل بوابة (دخول وخروج) بتمشي في نفس المراحل، وكل واحدة ليها متغيّراتها الخاصة بيها. عشان كده الاتنين يقدروا يشتغلوا في نفس الوقت من غير ما واحدة تبوّظ التانية.</p>
+  <div class="flow" aria-label="مراحل البوابة">
+   <span>IDLE</span><span class="ar">→</span><span>GATE_OPEN</span><span class="ar">→</span><span>CLOSING (1s)</span><span class="ar">→</span><span>COOLDOWN (1s)</span><span class="ar">→</span><span>IDLE</span>
+  </div>
+  <div class="flow" style="margin-top:8px"><span>IDLE</span><span class="ar">→</span><span class="bad">DENIED</span><span class="ar">→ (مكان فضي)</span><span>GATE_OPEN</span><span class="ar">/ (العربية مشيت)</span><span>IDLE</span></div>
+  <div class="grid2" style="margin-top:18px">
+   <div>
+    <h3>العدّ بيحصل امتى؟</h3>
+    <p>لحظة ما العربية <b>تمشي من قدام الحساس والبوابة مفتوحة</b>، يعني لما الحالة تنتقل من GATE_OPEN لـ CLOSING. الانتقال ده بيحصل مرة واحدة بس، فالعربية بتتعدّ مرة واحدة حتى لو فضلت واقفة 10 دقايق.</p>
+    <h3>المعادلات</h3>
+    <p class="mono">availableSpaces = garageCapacity - currentVehicles</p>
+    <p>الدخول مسموح بس لو <span class="mono">currentVehicles &lt; garageCapacity</span>، والخروج مسموح بس لو <span class="mono">currentVehicles &gt; 0</span>.</p>
+   </div>
+   <div>
+    <h3>توصيل الأرجل</h3>
+    <div class="scroll"><table class="stack">
+     <thead><tr><th>الرجل</th><th>متوصّلة بـ</th></tr></thead>
+     <tbody id="pins"></tbody>
+    </table></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ======================= Q&A ======================= -->
+<section class="band" id="qa">
+ <div class="wrap">
+  <h2>أسئلة متوقعة من الدكتور</h2>
+  <div id="qas"></div>
+ </div>
+</section>
+
+<footer>
+ الملفات في المشروع: <code>sketch/sketch.ino</code> و <code>diagram.json</code> و <code>libraries.txt</code> و <code>test/sim/</code>. المحاكي في الصفحة دي بيحاكي منطق الكود بس، والتشغيل الحقيقي بيبقى في Wokwi.
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+
+// ---------------------------------------------------------------- static content
+const demo = [
+ ['مقدمة', '30 ث', 'افتح المحاكي على Wokwi وهو واقف.', 'المشروع بيعدّ العربيات الداخلة والخارجة من الجراج بحساسين ultrasonic، وبيعرض الأماكن الفاضية على شاشة LCD، والسعة بتتغيّر.'],
+ ['الدائرة', '1 د', 'شاور على القطع: الأردوينو، والحساسين، والسيرفوهين، والشاشة، والكيباد، والـ 74HC595، والـ LEDs، والبازر.', 'الأردوينو Uno فيه 16 رجل فاضية بس، وإحنا كنا محتاجين 19. فاستخدمنا شريحة 74HC595 بتاخد 3 أرجل وبتطلّع 8، وبتشغّل الـ LEDs ونبضات الـ TRIG.'],
+ ['التشغيل', '20 ث', 'اضغط Start. الشاشة هتكتب WELCOME، وبعدين Parking: 00/10 و Available: 10، والأخضر هينوّر.', 'أول ما بيشتغل بيعرض الحالة، والـ LED الأخضر معناه إن أكتر من نص الجراج فاضي.'],
+ ['دخول عربية', '1 د', 'دوس على حساس الدخول ونزّل الشريط لـ 30. هتلاقي ENTRY ALLOWED، والذراع فتح، وفيه بيب. بعدين رجّعه 400، فالذراع يقفل والشاشة تكتب 01/10.', 'البرنامج ما بيصدّقش قراءة واحدة. لازم 3 قراءات ورا بعض أقل من 50 سم عشان يعتبرها عربية، وده بيمنع الإنذارات الغلط.'],
+ ['خروج عربية', '40 ث', 'نفس الخطوات على الحساس اللي تحت. هتلاقي EXIT ALLOWED، والعدد رجع 00.', 'كل بوابة ليها state machine خاصة بيها.'],
+ ['ملء الجراج', '1.5 د', 'دخّل عربيات لحد ما الـ LED يبقى أصفر (من العربية الخامسة)، وبعدين أحمر عند 10/10.', 'الأصفر من 1 لـ 50% فاضي، والأحمر يعني مفيش مكان.'],
+ ['محاولة دخول والجراج مليان', '1 د', 'نزّل حساس الدخول لـ 30 وسيبه. هتلاقي GARAGE FULL وتسمع 3 تنبيهات بس، والذراع مقفول.', 'التنبيه بيضرب مرة واحدة لكل عربية، مش كل شوية، عشان ما يزعجش.'],
+ ['عربية تخرج والتانية مستنية', '1 د', 'وحساس الدخول لسه على 30، اعمل خروج عربية. بوابة الدخول هتفتح لوحدها للعربية المستنية.', 'البرنامج بيراجع القاعدة باستمرار، فأول ما مكان يفضى العربية المستنية تدخل.'],
+ ['خروج والجراج فاضي', '40 ث', 'فضّي الجراج، وبعدين نزّل حساس الخروج لـ 30. هتلاقي NO CARS INSIDE ونغمتين طوال.', 'العدد عمره ما يبقى بالسالب.'],
+ ['دخول وخروج مع بعض', '40 ث', 'نزّل الحساسين لـ 30 في نفس الوقت، وبعدين رجّعهم الاتنين 400.', 'الاتنين اتعدّوا صح، لأن الحساسين بيتقروا بالتبادل كل 30ms، والبرنامج ما فيهوش delay بيوقّفه.'],
+ ['الدليل', '30 ث', 'افتح Serial Monitor واعرض السطور.', 'كل حدث بيتسجّل، وده اللي اعتمدنا عليه في توثيق الاختبارات.'],
+ ['تغيير السعة بالباسورد', '1 د', 'اضغط A ثم 1234 ثم #، وبعدين 1 ثم 15 ثم #. الشاشة هتكتب CAPACITY SAVED. وبعدين D.', 'الإعدادات محمية بباسورد، والسعة ما ينفعش تبقى أقل من عدد العربيات اللي جوّه.'],
+ ['الإحصائيات', '30 ث', 'من القائمة اضغط 3 (عدد اللي دخلوا) و4 (عدد اللي خرجوا).', 'بنتابع إجمالي الدخول والخروج من وقت آخر تصفير.'],
+ ['الحفظ بعد إعادة التشغيل', '1 د', 'من القائمة اضغط 6 ثم #. الشاشة هتكتب RESTARTING...، وبعدين WELCOME، والعدد والسعة زي ما هما.', 'البيانات محفوظة في الـ EEPROM، وبنتأكد إنها سليمة قبل ما نستخدمها.'],
+ ['الحدود والتطوير', '30 ث', 'اختم بالكلام.', 'حساس واحد في كل اتجاه ما يعرفش العربية رايحة فين. في الواقع بيستخدموا حساسين لكل حارة أو induction loop.']
+];
+$('demoSteps').innerHTML = demo.map(d => `<li><div><span class="time">${d[1]}</span><h3>${d[0]}</h3><p>${d[2]}</p><p class="say">${d[3]}</p></div></li>`).join('');
+
+const tests = [
+ ['1','الجراج فاضي وقت التشغيل','شغّل المحاكاة','00/10 وأخضر','ok','P5-01, P6-01'],
+ ['2','عربية تدخل','حساس الدخول 30 ثم 400','ENTRY ALLOWED، والذراع يفتح ويقفل، و01/10','ok','P5-07, P6-02/03'],
+ ['3','كذا عربية تدخل','كرّر 4 مرات','العدد بيزيد 1 كل مرة','ok','P5-12'],
+ ['4','الجراج قرب يتملي','لحد 5/10','LED أصفر','ok','P6-05'],
+ ['5','الجراج اتملى','لحد 10/10','LED أحمر و GARAGE FULL','ok','P5-12, P6-05'],
+ ['6','محاولة دخول والجراج مليان','الدخول 30 وسيبه 5 ثواني','الذراع مقفول، و3 تنبيهات مرة واحدة بس','ok','P5-13, P6-06'],
+ ['7','عربية تخرج','الخروج 30 ثم 400','EXIT ALLOWED، والعدد ينقص 1','ok','P6-04'],
+ ['8','خروج والجراج فاضي','الخروج 30 والجراج 00','NO CARS INSIDE، ونغمتين، والعدد يفضل 0','ok','P5-06, P5-15, P6-08'],
+ ['9','تغيير السعة','A 1234 # ثم 1 15 #','CAPACITY SAVED، والشاشة تكتب /15، والقيم الغلط مرفوضة','ok','P7-06, P7-07, P7-09'],
+ ['10','إعادة التشغيل والبيانات محفوظة','A 1234 # ثم 6 #','RESTARTING، وبعدين نفس العدد والسعة','ok','P8-04, P8-05'],
+ ['11','دخول وخروج مع بعض','الحساسين 30 ثم 400','اتعدّوا الاتنين','ok','P5-11']
+];
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem('pk-tests') || '{}'); } catch (e) {}
+$('testRows').innerHTML = tests.map(t => `<tr><td><input type="checkbox" id="t${t[0]}" ${saved['t'+t[0]] ? 'checked' : ''} aria-label="تم اختبار ${t[0]}"></td><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td><td>${t[3]}</td><td><span class="tag ${t[4]}">${t[4]==='ok'?'نجح آلياً':'لسه'}</span> <span class="note mono">${t[5]}</span></td></tr>`).join('');
+$('testRows').addEventListener('change', e => { saved[e.target.id] = e.target.checked; try { localStorage.setItem('pk-tests', JSON.stringify(saved)); } catch (x) {} });
+
+const feats = [
+ ['بوابتين أوتوماتيك (سيرفو)','ok','الذراع بيفتح على 90° لما العربية مسموح لها، وبيقفل على 0° بعد ما تعدّي.','نزّل الشريط لـ 30 وشاور على الذراع، وبعدين رجّعه 400.'],
+ ['LEDs ذكية','ok','الأخضر لما أكتر من 50% فاضي، والأصفر من 1 لـ 50%، والأحمر لما مفيش مكان. وفي أي لحظة LED واحد بس اللي منوّر.','دخّل عربيات لحد العربية الخامسة (أصفر) والعاشرة (أحمر).'],
+ ['بازر بنغمات مختلفة','ok','بيب قصير لو مسموح، و3 تنبيهات عالية لو الجراج مليان، ونغمتين واطيين طوال لو حد حاول يخرج والجراج فاضي. والتنبيه مرة واحدة بس لكل عربية.','جرّب الدخول والجراج مليان، وسيب العربية واقفة عشان يبان إن التنبيه ما بيتكررش.'],
+ ['شريحة 74HC595','ok','بتكبّر عدد الأرجل: بتاخد 3 أرجل وبتطلّع 8. الأرجل بتتغيّر كلها مرة واحدة لحظة الـ latch، فالـ LEDs ما بترمشش وإحنا بنبعت نبضة الحساس.','شاور على الشريحة في الدائرة واشرح ليه احتجناها (16 رجل فاضية، وإحنا محتاجين 19).'],
+ ['كشف موثوق','ok','لازم 3 قراءات عشان نعتبر فيه عربية، و5 قراءات عشان نعتبرها مشيت. وما بين 50 و 70 سم الحالة ما بتتغيّرش (hysteresis).','حط الشريط على 60، هتلاقي مفيش حاجة حصلت.'],
+ ['من غير delay طويل','ok','البرنامج بيستخدم millis() بدل delay()، عشان كده الحساسين والشاشة والبازر بيشتغلوا مع بعض.','اعمل دخول وخروج في نفس الوقت.'],
+ ['اختبارات آلية','ok','45 اختبار بيشغّلوا الكود الحقيقي على avr8js. الاختبارات دي لقت bug حقيقي واتصلّح: دالة pulseIn() كانت بتضيّع إشارة الـ ECHO لو جت بسرعة.','شغّل node phase5.test.js قدامهم.'],
+ ['قائمة Admin بباسورد','ok','A وبعدين 1234 و #. من القائمة تقدر تغيّر السعة، وتصفّر الإحصائيات، وتعرض عدد اللي دخلوا واللي خرجوا، وتصفّر العدد، وتعمل Restart. الباسورد بيظهر نجوم ومش بيتطبع في الـ Serial.','جرّب باسورد غلط الأول، وبعدين الصح، وبعدين غيّر السعة لـ 15.'],
+ ['حفظ في EEPROM','ok','السعة والعدد والإحصائيات بيتحفظوا. الكتابة بتحصل بس على البايتات اللي اتغيّرت: عربية واحدة بتكتب 3 بايت بس. وفيه checksum، ولو البيانات بايظة بيرجع للقيم الافتراضية.','دخّل عربيتين، وبعدين اعمل Restart من القائمة، هتلاقي العدد زي ما هو.'],
+ ['توفير الـ RAM','ok','الأونو فيه 2KB RAM بس. نقلنا كل النصوص للـ Flash بـ F() و PROGMEM، فاستهلاك الـ RAM نزل من 74% لـ 43%.','افتح نتيجة الـ Build: Global variables 43%.']
+];
+$('feats').innerHTML = feats.map(f => `<div class="feat"><h3>${f[0]} <span class="tag ${f[1]}">${f[1]==='ok'?'شغّال ومتجرّب':'جاي'}</span></h3><p>${f[2]}</p><p class="say">${f[3]}</p></div>`).join('');
+
+const pins = [['D2–D5','صفوف الكيباد'],['D6–D9','أعمدة الكيباد'],['D10','سيرفو الدخول'],['D11','سيرفو الخروج'],['D12','ECHO حساس الدخول'],['D13','ECHO حساس الخروج'],['A0','البازر'],['A1 / A2 / A3','الـ 595: DS / SHCP / STCP'],['A4 / A5','الشاشة SDA / SCL'],['595 Q0–Q2','LED أخضر / أصفر / أحمر'],['595 Q3 / Q4','TRIG الدخول / الخروج']];
+$('pins').innerHTML = pins.map(p => `<tr><td class="mono">${p[0]}</td><td>${p[1]}</td></tr>`).join('');
+
+const qas = [
+ ['ليه استخدمت 74HC595؟','الأونو فيه 16 رجل متاحة بعد ما نشيل D0/D1 (السيريال) و A4/A5 (الشاشة)، والقطع محتاجة 19. الشريحة بتاخد 3 أرجل وبتدّي 8 مخارج. نقلنا عليها الـ 3 LEDs ونبضتين الـ TRIG.'],
+ ['إيه عيب حساس واحد في كل اتجاه؟','ما يعرفش الاتجاه. ما يقدرش يتأكد إن العربية عدّت فعلاً، لأنه بيفترض إن لو العربية مشيت والبوابة مفتوحة يبقى دخلت. ولو عربيتين ورا بعض لازقين ممكن يتعدّوا عربية واحدة. والحل الحقيقي حساسين لكل حارة. وعشان كده عملنا خيار تصفير العدد في قائمة الـ Admin.'],
+ ['إزاي منعت إن العربية تتعدّ مرتين؟','العدّ بيحصل عند انتقال واحد بس في الـ state machine. بعده البوابة بتقفل وفيه ثانية cooldown، وكمان debounce بـ 3 و 5 قراءات، و hysteresis ما بين 50 و 70 سم.'],
+ ['ليه ما استخدمتش delay()؟','delay بيوقّف البرنامج كله، فساعتها الحساس التاني والشاشة والبازر يقفوا. استخدمنا millis() عشان كل جزء ياخد دوره بسرعة ويرجع.'],
+ ['ليه pulseIn مش موجودة؟','الاختبارات الآلية بيّنت إن pulseIn بتضيّع الـ ECHO لو بدأ بسرعة، لأن نبضة الـ TRIG بتعدّي على الـ 595 وبتاخد حوالي 100µs. كتبنا دالة قياس بتقبل إن الـ ECHO يكون بدأ قبل ما نبدأ نقيس.'],
+ ['ليه زرار الـ RESET مش موجود؟','توثيق Wokwi بيقول إن رجل الـ RESET بتاعة الأونو مش متحاكية. عشان كده عملنا خيار 6 Restart في قائمة الـ Admin، وده بيشغّل الـ watchdog timer اللي بيعمل reset حقيقي للمعالج بعد 250ms.'],
+ ['الـ EEPROM ممكن تكون فيها بيانات بايظة، بتعرف إزاي؟','بنحفظ magic byte ورقم version وchecksum. وكمان بنتأكد إن السعة من 1 لـ 99 وإن العدد مش أكبر من السعة. لو أي شرط فشل بنرجع للقيم الافتراضية. ده متجرّب في الاختبارات P8-06 و P8-07.'],
+ ['السيرفو والبازر بيتعارضوا؟','لأ. السيرفو بيستخدم Timer1، و tone() بيستخدم Timer2.'],
+ ['الـ EEPROM هتبوظ من كتر الكتابة؟','كل خلية بتستحمل حوالي 100 ألف كتابة. إحنا بنكتب بس لما القيمة تتغيّر، وده مناسب لمشروع جامعي. في الواقع ممكن نوزّع الكتابة على أماكن مختلفة (wear leveling).']
+];
+$('qas').innerHTML = qas.map((q, i) => `<details ${i===0?'open':''}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+
+// ---------------------------------------------------------------- firmware logic (same rules as sketch.ino)
+const K = { DET: 50, CLR: 70, DN: 3, CN: 5, SLOT: 30, CLOSE: 1000, COOL: 1000, MSG: 2000, NOECHO: 206 };
+const mkLane = (name) => ({ name, dist: 400, present: false, pc: 0, cc: 0, st: 'IDLE', t0: 0 });
+let S, L;
+const logEl = $('log');
+const logLines = [];
+function log(s) {
+  logLines.push(s); if (logLines.length > 80) logLines.shift();
+  logEl.textContent = logLines.join('\n'); logEl.scrollTop = logEl.scrollHeight;
+}
+function counters(title) { log(`${title} -> parked ${S.cur}/${S.cap}, available ${S.cap - S.cur}, entries ${S.ent}, exits ${S.ext}`); }
+// "EEPROM": survives the keypad restart, cleared by "start from scratch"
+let EE = null;
+function save() {
+  const d = { cap: S.cap, cur: S.cur, ent: S.ent, ext: S.ext };
+  if (EE && JSON.stringify(EE) === JSON.stringify(d)) return;   // only when something changed
+  EE = d; log('[EEPROM] saved');
+}
+function boot() {
+  S = { cap: 10, cur: 0, ent: 0, ext: 0, msg: null, msgT: 0, readIn: true, last: 0 };
+  L = { in: mkLane('ENTRANCE'), out: mkLane('EXIT') };
+  L.in.dist = Number($('dIn').value); L.out.dist = Number($('dOut').value);
+  A = { scr: 'OFF', act: null, inp: '', lastKey: 0, menuT: 0 };
+  log('=== Smart Parking Management System ===');
+  if (EE) { Object.assign(S, EE); log('[EEPROM] valid data restored'); }
+  else { log('[EEPROM] no valid data, using defaults'); save(); }
+  counters('[BOOT]');
+  showMsg('    WELCOME', ' Smart Parking');
+  drawSlots();
+}
+function reset() { EE = null; logLines.length = 0; boot(); }
+function showMsg(a, b) { S.msg = [a, b]; S.msgT = performance.now(); }
+function presence(l) {
+  const d = l.dist > K.NOECHO ? 999 : l.dist;
+  const was = l.present;
+  if (d < K.DET) { l.cc = 0; l.pc++; if (l.pc >= K.DN) l.present = true; }
+  else if (d > K.CLR) { l.pc = 0; l.cc++; if (l.cc >= K.CN) l.present = false; }
+  else { l.pc = 0; l.cc = 0; }
+  if (was !== l.present) log(`[${l.name}] ${l.present ? 'vehicle detected at' : 'sensor clear at'} ${d === 999 ? '>200' : d} cm`);
+}
+function setState(l, st) { log(`[${l.name}] ${l.st} -> ${st}`); l.st = st; l.t0 = performance.now(); }
+function step(l, allowed) {
+  const now = performance.now();
+  switch (l.st) {
+    case 'IDLE': if (l.present) { if (allowed) { setState(l, 'GATE_OPEN'); return 'ALLOWED'; } setState(l, 'DENIED'); return 'DENIED'; } break;
+    case 'DENIED': if (!l.present) setState(l, 'IDLE'); else if (allowed) { setState(l, 'GATE_OPEN'); return 'ALLOWED'; } break;
+    case 'GATE_OPEN': if (!l.present) { setState(l, 'CLOSING'); return 'PASSED'; } break;
+    case 'CLOSING': if (now - l.t0 >= K.CLOSE) setState(l, 'COOLDOWN'); break;
+    case 'COOLDOWN': if (now - l.t0 >= K.COOL) setState(l, 'IDLE'); break;
+  }
+  return null;
+}
+function entry() {
+  const ev = step(L.in, S.cur < S.cap);
+  if (ev === 'ALLOWED') { showMsg('ENTRY ALLOWED', 'Welcome!'); buzz('OK'); }
+  if (ev === 'DENIED') { showMsg('GARAGE FULL', 'Please wait'); log('[ENTRANCE] refused: garage full'); buzz('FULL'); }
+  if (ev === 'PASSED' && S.cur < S.cap) { S.cur++; S.ent++; save(); counters('[COUNT] vehicle entered'); }
+}
+function exit() {
+  const ev = step(L.out, S.cur > 0);
+  if (ev === 'ALLOWED') { showMsg('EXIT ALLOWED', 'Goodbye!'); buzz('OK'); }
+  if (ev === 'DENIED') { showMsg('NO CARS INSIDE', 'Exit refused'); log('[EXIT] refused: no cars inside'); buzz('INVALID'); }
+  if (ev === 'PASSED' && S.cur > 0) { S.cur--; S.ext++; save(); counters('[COUNT] vehicle exited'); }
+}
+
+// ---------------------------------------------------------------- buzzer (Web Audio)
+const PAT = { KEY: [1, [[2500, 30]]], OK: [2, [[1500, 80]]], ERROR: [3, [[300, 700]]], INVALID: [4, [[400, 500], [0, 150], [400, 500]]], FULL: [5, [[2000, 120], [0, 80], [2000, 120], [0, 80], [2000, 120]]] };
+let soundOn = true, actx = null, bzBusy = null, bzEnd = 0;
+function buzz(name) {
+  const [prio, steps] = PAT[name];
+  if (bzBusy && performance.now() < bzEnd && prio < bzBusy) return;
+  bzBusy = prio;
+  const total = steps.reduce((a, s) => a + s[1], 0);
+  bzEnd = performance.now() + total;
+  const el = $('bz'); let t = 0;
+  for (const [f, d] of steps) {
+    setTimeout(() => el.classList.toggle('on', f > 0), t);
+    if (f > 0 && soundOn && actx) {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'square'; o.frequency.value = f; g.gain.value = 0.05;
+      o.connect(g).connect(actx.destination);
+      const st = actx.currentTime + t / 1000; o.start(st); o.stop(st + d / 1000);
+    }
+    t += d;
+  }
+  setTimeout(() => el.classList.remove('on'), t);
+}
+document.addEventListener('pointerdown', () => { if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } }, { once: true });
+
+// ---------------------------------------------------------------- drawing
+const NS = 'http://www.w3.org/2000/svg';
+let slotPos = [];
+function drawSlots() {
+  const g = $('slots'); g.innerHTML = '';
+  const n = S.cap, cols = n <= 10 ? 5 : 10, rows = Math.ceil(n / cols);
+  const x0 = 486, y0 = 56, w = 284, h = 336, cw = w / cols, ch = Math.min(h / rows, 120);
+  slotPos = [];
+  for (let i = 0; i < n; i++) {
+    const c = i % cols, r = Math.floor(i / cols);
+    const r1 = document.createElementNS(NS, 'rect');
+    r1.setAttribute('x', x0 + c * cw + 2); r1.setAttribute('y', y0 + r * ch + 2);
+    r1.setAttribute('width', cw - 4); r1.setAttribute('height', ch - 4);
+    r1.setAttribute('fill', 'none'); r1.setAttribute('stroke', '#e6e6e6'); r1.setAttribute('stroke-width', '2');
+    g.appendChild(r1);
+    const car = document.createElementNS(NS, 'use');
+    const sc = Math.min(1, (cw - 8) / 34, (ch - 8) / 66);
+    const cx = x0 + c * cw + cw / 2, cy = y0 + r * ch + ch / 2;
+    car.setAttribute('href', '#car');
+    car.setAttribute('transform', `translate(${cx} ${cy}) rotate(-90) scale(${sc}) translate(-33 0)`);
+    car.style.color = ['#3d8bff', '#f08a24', '#d84a7a', '#9fd356', '#e0e0e0'][i % 5];
+    car.setAttribute('class', 'pc'); car.dataset.i = i;
+    g.appendChild(car);
+    slotPos.push({ cx, cy, sc });
+  }
+}
+function ghost(fromX, y, toX, toY, color, flip, ms) {
+  const u = document.createElementNS(NS, 'use');
+  u.setAttribute('href', '#car'); u.style.color = color;
+  $('ghosts').appendChild(u);
+  const t0 = performance.now();
+  (function f() {
+    const k = Math.min(1, (performance.now() - t0) / ms), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+    const x = fromX + (toX - fromX) * e, yy = y + (toY - y) * e;
+    u.setAttribute('transform', `translate(${x} ${yy})${flip ? ' scale(-1 1)' : ''}`);
+    if (k < 1) requestAnimationFrame(f); else u.remove();
+  })();
+}
+const inX = d => 160 - d * 0.4;             // front of entrance car
+const outX = d => 330 + d * 0.4;            // front of exit car
+function renderCars() {
+  const ci = $('carIn'), co = $('carOut');
+  if (L.in.dist < 399) { ci.setAttribute('visibility', 'visible'); ci.setAttribute("transform", `translate(${inX(L.in.dist)} 110)`); }
+  else ci.setAttribute('visibility', 'hidden');
+  if (L.out.dist < 399) { co.setAttribute('visibility', 'visible'); co.setAttribute('transform', `translate(${outX(L.out.dist)} 310) scale(-1 1)`); }
+  else co.setAttribute('visibility', 'hidden');
+}
+function onLeave(which, fromDist) {
+  if (which === 'in') {
+    const x = inX(fromDist);
+    if (L.in.st === 'GATE_OPEN' && S.cur < S.cap) {
+      const p = slotPos[Math.min(S.cur, slotPos.length - 1)];
+      ghost(x, 110, p.cx - 33, p.cy, '#3d8bff', false, 1100);
+    } else ghost(x, 110, -90, 110, '#3d8bff', false, 900);
+  } else {
+    const x = outX(fromDist);
+    if (L.out.st === 'GATE_OPEN') ghost(x, 310, -100, 310, '#f08a24', true, 1100);
+    else ghost(x, 310, 480, 310, '#f08a24', true, 700);
+  }
+}
+function pad(s) { return (s + ' '.repeat(16)).slice(0, 16); }
+const two = n => String(n).padStart(2, '0');
+function render() {
+  const now = performance.now();
+  if (S.msg && now - S.msgT >= K.MSG) S.msg = null;
+  let l1, l2;
+  if (S.msg) [l1, l2] = S.msg;
+  else if (A.scr !== 'OFF') [l1, l2] = adminScreen();
+  else { l1 =`Parking: ${two(S.cur)}/${two(S.cap)}`; const av = S.cap - S.cur; l2 = av === 0 ? 'GARAGE FULL' : `Available: ${two(av)}`; }
+  $('lcd1').textContent = pad(l1); $('lcd2').textContent = pad(l2);
+  const av = S.cap - S.cur;
+  const led = av === 0 ? 'r' : av * 2 > S.cap ? 'g' : 'y';
+  $('lG').classList.toggle('on', led === 'g'); $('lY').classList.toggle('on', led === 'y'); $('lR').classList.toggle('on', led === 'r');
+  $('kCur').textContent = S.cur; $('kAv').textContent = av; $('kEn').textContent = S.ent; $('kEx').textContent = S.ext;
+  $('armIn').style.transform = L.in.st === 'GATE_OPEN' ? 'rotate(-90deg)' : 'none';
+  $('armOut').style.transform = L.out.st === 'GATE_OPEN' ? 'rotate(90deg)' : 'none';
+  document.querySelector('#sIn .wave').setAttribute('opacity', L.in.dist < 399 ? 1 : 0);
+  document.querySelector('#sOut .wave').setAttribute('opacity', L.out.dist < 399 ? 1 : 0);
+  document.querySelectorAll('#slots .pc').forEach(c => c.setAttribute('visibility', Number(c.dataset.i) < S.cur ? 'visible' : 'hidden'));
+  renderCars();
+}
+function tick() {
+  const now = performance.now();
+  if (now - S.last >= K.SLOT) { S.last = now; presence(S.readIn ? L.in : L.out); S.readIn = !S.readIn; }
+  if (A.scr !== 'OFF' && now - A.lastKey >= 30000) { log('[ADMIN] timeout'); leaveAdmin(); showMsg('ADMIN TIMEOUT', ''); }
+  if (restarting) return;
+  entry(); exit(); render();
+}
+
+// ---------------------------------------------------------------- controls
+function setDist(which, v) {
+  const l = which === 'in' ? L.in : L.out;
+  const old = l.dist;
+  l.dist = v;
+  $(which === 'in' ? 'dIn' : 'dOut').value = v;
+  $(which === 'in' ? 'dInV' : 'dOutV').textContent = v + ' cm';
+  if (old < 399 && v >= 399) onLeave(which, old);
+}
+$('dIn').addEventListener('input', e => setDist('in', Number(e.target.value)));
+$('dOut').addEventListener('input', e => setDist('out', Number(e.target.value)));
+const wait = ms => new Promise(r => setTimeout(r, ms));
+let busy = { in: false, out: false };
+async function drive(which, holdMs) {
+  if (busy[which]) return; busy[which] = true;
+  for (let d = 400; d > 30; d -= 30) { setDist(which, Math.max(30, d)); await wait(40); }
+  setDist(which, 30);
+  await wait(holdMs);
+  if (holdMs > 0) setDist(which, 400);
+  await wait(2100);
+  busy[which] = false;
+}
+$('bIn').addEventListener('click', () => drive('in', 1300));
+$('bOut').addEventListener('click', () => drive('out', 1300));
+$('bBoth').addEventListener('click', () => { drive('in', 1300); drive('out', 1300); });
+$('bInWait').addEventListener('click', async () => {
+  if (busy.in) return; busy.in = true;
+  for (let d = 400; d > 30; d -= 30) { setDist('in', Math.max(30, d)); await wait(40); }
+  setDist('in', 30); busy.in = false;
+});
+$('bFill').addEventListener('click', async () => {
+  const b = $('bFill'); b.disabled = true;
+  for (let n = 0; n < 120 && S.cur < S.cap; n++) { await drive("in", 700); await wait(60); }
+  b.disabled = false;
+});
+$('bReset').addEventListener('click', () => { setDist('in', 400); setDist('out', 400); $('ghosts').innerHTML = ''; reset(); });
+$('bSound').addEventListener('click', e => { soundOn = !soundOn; e.target.textContent = soundOn ? 'الصوت: شغّال' : 'الصوت: مقفول'; e.target.setAttribute('aria-pressed', soundOn); });
+// ---------------------------------------------------------------- keypad + admin (same screens as sketch.ino)
+const MENU = ['1 Set capacity', '2 Reset stats', '3 Total entries', '4 Total exits', '5 Reset count', '6 Restart', 'D Exit'];
+const menuInfo = [['1','تغيير السعة (1 لـ 99، ومش أقل من العربيات اللي جوّه)','1 ← 15 ← #'],['2','تصفير الإحصائيات (عدد اللي دخلوا واللي خرجوا)','2 ← #'],['3','عرض إجمالي اللي دخلوا','3، وأي زرار يرجّعك'],['4','عرض إجمالي اللي خرجوا','4، وأي زرار يرجّعك'],['5','تصفير عدد العربيات اللي جوّه (لو العدّ غلط)','5 ← #'],['6','إعادة تشغيل الأردوينو (والبيانات بتفضل محفوظة)','6 ← #'],['D','قفل القائمة','D']];
+$('menuRows').innerHTML = menuInfo.map(m => `<tr><td class="mono">${m[0]}</td><td>${m[1]}</td><td class="mono">${m[2]}</td></tr>`).join('');
+let A, restarting = false;
+const KEYS = '123A456B789C*0#D';
+$('kp').innerHTML = [...KEYS].map(k => `<button type="button" data-k="${k}" class="${/[0-9]/.test(k) ? '' : 'f'}" aria-label="زرار ${k}">${k}</button>`).join('');
+function leaveAdmin() { A.scr = 'OFF'; A.act = null; A.inp = ''; log('[ADMIN] closed'); }
+function toMenu() { A.scr = 'MENU'; A.act = null; A.inp = ''; A.menuT = performance.now(); }
+function adminScreen() {
+  switch (A.scr) {
+    case 'PASS': return ['ENTER PASSWORD', 'Pass: ' + '*'.repeat(A.inp.length)];
+    case 'MENU': return ['ADMIN MENU (1-6)', MENU[Math.floor((performance.now() - A.menuT) / 1500) % MENU.length]];
+    case 'CAP': return ['SET CAPACITY ' + two(S.cap), 'New 1-99: ' + A.inp + '_'];
+    case 'CONFIRM': return [{ STATS: 'RESET STATS?', COUNT: 'RESET COUNT?', RESTART: 'RESTART?' }[A.act], '#=Yes    *=No'];
+    case 'ENT': return ['TOTAL ENTRIES', String(S.ent)];
+    case 'EXT': return ['TOTAL EXITS', String(S.ext)];
+  }
+  return ['', ''];
+}
+function applyCap() {
+  if (!A.inp) { buzz('ERROR'); return; }
+  const v = Number(A.inp); A.inp = '';
+  if (v < 1 || v > 99) { showMsg('INVALID VALUE', 'Range 1-99'); log(`[ADMIN] capacity rejected (out of range): ${v}`); buzz('ERROR'); return; }
+  if (v < S.cur) { showMsg('TOO SMALL', 'Cars inside: ' + two(S.cur)); log(`[ADMIN] capacity rejected (below parked cars): ${v}`); buzz('ERROR'); return; }
+  S.cap = v; save(); drawSlots(); showMsg('CAPACITY SAVED', 'Capacity: ' + two(v)); counters('[ADMIN] capacity changed'); toMenu();
+}
+function runAction() {
+  if (A.act === 'STATS') { S.ent = 0; S.ext = 0; save(); showMsg('STATS RESET', 'Entries/exits 0'); counters('[ADMIN] statistics reset'); }
+  if (A.act === 'COUNT') { S.cur = 0; save(); showMsg('COUNT RESET', 'Parked cars: 00'); counters('[ADMIN] vehicle count reset'); }
+  if (A.act === 'RESTART') {
+    save(); log('[ADMIN] restarting (watchdog reset)'); restarting = true;
+    $('lcd1').textContent = pad('RESTARTING...'); $('lcd2').textContent = pad('');
+    setTimeout(() => { restarting = false; boot(); }, 1300);
+    return;
+  }
+  toMenu();
+}
+function adminKey(k) {
+  if (k === 'D' && A.scr !== 'OFF') { leaveAdmin(); showMsg('ADMIN MODE', 'Closed'); return; }
+  const dig = /[0-9]/.test(k);
+  switch (A.scr) {
+    case 'OFF': if (k === 'A') { A.scr = 'PASS'; A.inp = ''; log('[ADMIN] password requested'); } break;
+    case 'PASS':
+      if (dig && A.inp.length < 8) A.inp += k;
+      else if (k === '*') { if (!A.inp) leaveAdmin(); else A.inp = A.inp.slice(0, -1); }
+      else if (k === '#') {
+        if (A.inp === '1234') { log('[ADMIN] access granted'); toMenu(); }
+        else { log('[ADMIN] wrong password'); showMsg('WRONG PASSWORD', 'Access denied'); buzz('ERROR'); leaveAdmin(); }
+      }
+      break;
+    case 'MENU':
+      if (k === '1') { A.scr = 'CAP'; A.inp = ''; }
+      if (k === '2') { A.act = 'STATS'; A.scr = 'CONFIRM'; }
+      if (k === '3') A.scr = 'ENT';
+      if (k === '4') A.scr = 'EXT';
+      if (k === '5') { A.act = 'COUNT'; A.scr = 'CONFIRM'; }
+      if (k === '6') { A.act = 'RESTART'; A.scr = 'CONFIRM'; }
+      break;
+    case 'CAP':
+      if (dig && A.inp.length < 2) A.inp += k;
+      else if (k === '*') { if (!A.inp) toMenu(); else A.inp = A.inp.slice(0, -1); }
+      else if (k === '#') applyCap();
+      break;
+    case 'CONFIRM': if (k === '#') runAction(); else if (k === '*') toMenu(); break;
+    case 'ENT': case 'EXT': toMenu(); break;
+  }
+}
+$('kp').addEventListener('click', e => {
+  const k = e.target.closest('button')?.dataset.k;
+  if (!k || restarting) return;
+  A.lastKey = performance.now();
+  buzz('KEY');
+  if (A.scr !== 'OFF') S.msg = null;
+  log('[KEYPAD] ' + (A.scr === 'PASS' && /[0-9]/.test(k) ? '*' : k));
+  adminKey(k);
+});
+
+logLines.length = 0;
+boot();
+setInterval(tick, 15);
+}
+</script>
+</body>
+</html>

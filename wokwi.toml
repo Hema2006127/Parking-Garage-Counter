@@ -1,0 +1,6 @@
+[wokwi]
+version = 1
+# Compiled firmware. Build with:
+#   arduino-cli compile --fqbn arduino:avr:uno --output-dir build sketch
+firmware = 'build/sketch.ino.hex'
+elf = 'build/sketch.ino.elf'

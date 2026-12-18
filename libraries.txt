@@ -1,0 +1,4 @@
+# Wokwi library list (EEPROM is built into the Arduino AVR core)
+LiquidCrystal I2C
+Keypad
+Servo

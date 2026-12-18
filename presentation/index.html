@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cinematic presentation of the Smart Parking Management System - Project 34, Embedded Systems (Arduino Uno R3, Wokwi).">
+<meta name="claude:search" content="Smart Parking Management System cinematic presentation Arduino Uno Wokwi Project 34 team">
+<title>Smart Parking Management System - Project 34</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage" role="application" aria-label="Presentation. Use the arrow keys or Space to move, F for fullscreen, M to mute.">
+  <canvas id="city" aria-hidden="true"></canvas>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <main id="scenes">
+
+<!-- ======================================================================
+     PART 1 - CINEMATIC INTRO
+     ====================================================================== -->
+<section class="scene" id="start" data-title="Start">
+  <div>
+    <div class="ring"><i></i></div>
+    <b>CLICK OR PRESS SPACE TO BEGIN</b>
+    <p>Sound on for the full experience · F fullscreen · M mute</p>
+  </div>
+</section>
+
+<section class="scene" id="city" data-bg="city" data-title="The city" data-auto="15000" data-music="0.35">
+  <div class="vignette"></div>
+  <p class="cine low" data-at="1200" data-out="7200">As cities grow, so do the challenges of urban mobility.</p>
+  <p class="cine low" data-at="9800">But what if parking could <em>think for itself?</em></p>
+</section>
+
+<section class="scene" id="flashback" data-bg="city" data-norun data-title="A signal" data-auto="11000" data-music="0.3">
+  <div class="led-core"></div>
+  <svg viewBox="0 0 1600 900" width="1600" height="900" style="position:absolute;inset:0" aria-hidden="true">
+    <g class="fb-traces" opacity="0">
+      <path class="trace draw" style="--d:0s" d="M800 450H1050L1130 370H1500"/>
+      <path class="trace draw" style="--d:.15s" d="M800 450H560L480 530H100"/>
+      <path class="trace draw" style="--d:.3s" d="M800 450V250L870 180V40"/>
+      <path class="trace draw" style="--d:.45s" d="M800 450V650L730 720V860"/>
+      <path class="trace draw" style="--d:.6s" d="M800 450L960 610H1300V760"/>
+      <path class="trace draw" style="--d:.75s" d="M800 450L640 290H300V140"/>
+      <circle class="pad" cx="1500" cy="370" r="9"/><circle class="pad" cx="100" cy="530" r="9"/>
+      <circle class="pad" cx="870" cy="40" r="9"/><circle class="pad" cx="730" cy="860" r="9"/>
+      <circle class="pad" cx="1300" cy="760" r="9"/><circle class="pad" cx="300" cy="140" r="9"/>
+      <circle class="pulse" r="5"><animateMotion dur="2.2s" repeatCount="indefinite" path="M800 450H1050L1130 370H1500"/></circle>
+      <circle class="pulse" r="5"><animateMotion dur="2.6s" repeatCount="indefinite" path="M800 450H560L480 530H100"/></circle>
+      <circle class="pulse" r="5"><animateMotion dur="2s" repeatCount="indefinite" path="M800 450V250L870 180V40"/></circle>
+      <circle class="pulse" r="5"><animateMotion dur="2.4s" repeatCount="indefinite" path="M800 450L960 610H1300V760"/></circle>
+    </g>
+  </svg>
+  <p class="cine low" data-at="5200">Every intelligent system starts with <em>a signal.</em></p>
+</section>
+
+<section class="scene solid" id="chip" data-title="Inside the chip" data-auto="13500" data-music="0.4">
+  <svg viewBox="0 0 1600 900" width="1600" height="900" style="position:absolute;inset:0" aria-label="The five stages of the system around the microcontroller">
+    <g fill="none">
+      <path class="trace draw" style="--d:.9s" d="M670 400H520L470 330H420"/>
+      <path class="trace draw" style="--d:2.3s" d="M800 320V215"/>
+      <path class="trace draw" style="--d:3.7s" d="M670 500H520L470 570H420"/>
+      <path class="trace draw" style="--d:5.1s" d="M930 400H1080L1130 330H1180"/>
+      <path class="trace draw" style="--d:6.5s" d="M930 500H1080L1130 570H1180"/>
+    </g>
+    <!-- chip -->
+    <g>
+      <g class="pins-l"></g>
+      <rect class="chip-body" x="670" y="320" width="260" height="260" rx="14"/>
+      <text class="chip-text" x="800" y="445" text-anchor="middle">ATMEGA328P</text>
+      <text class="node-sub" x="800" y="478" text-anchor="middle" style="fill:#9AA6A0;font-size:15px">16 MHz · 32 KB · 2 KB · 1 KB</text>
+    </g>
+    <g data-at="1200"><rect class="node" x="120" y="270" width="300" height="120" rx="14"/><text class="node-label" x="270" y="320" text-anchor="middle">DETECT</text><text class="node-sub" x="270" y="355" text-anchor="middle">Ultrasonic Sensors</text></g>
+    <g data-at="2600"><rect class="node" x="650" y="95" width="300" height="120" rx="14"/><text class="node-label" x="800" y="145" text-anchor="middle">DECIDE</text><text class="node-sub" x="800" y="180" text-anchor="middle">Arduino Uno</text></g>
+    <g data-at="4000"><rect class="node" x="120" y="510" width="300" height="120" rx="14"/><text class="node-label" x="270" y="560" text-anchor="middle">ACT</text><text class="node-sub" x="270" y="595" text-anchor="middle">Servo Motors</text></g>
+    <g data-at="5400"><rect class="node" x="1180" y="270" width="300" height="120" rx="14"/><text class="node-label" x="1330" y="320" text-anchor="middle">RESPOND</text><text class="node-sub" x="1330" y="355" text-anchor="middle">LCD &amp; LEDs</text></g>
+    <g data-at="6800"><rect class="node" x="1180" y="510" width="300" height="120" rx="14"/><text class="node-label" x="1330" y="560" text-anchor="middle">REMEMBER</text><text class="node-sub" x="1330" y="595" text-anchor="middle">EEPROM</text></g>
+  </svg>
+  <p class="cine low" data-at="8800" style="bottom:90px">This is where <em>intelligence begins.</em></p>
+</section>
+
+<section class="scene" id="team" data-norun data-title="The team" data-auto="15500" data-bg="dust" data-music="0.45">
+  <div class="solo" data-n="0"><div><b>Ibrahim Mohamed</b><span>TEAM LEADER</span></div></div>
+  <div class="solo" data-n="1"><div><b>Ahmed Tarek</b><span>EXTRA FEATURES</span></div></div>
+  <div class="solo" data-n="2"><div><b>Sohaila Hossam</b><span>HARDWARE &amp; CIRCUIT</span></div></div>
+  <div class="solo" data-n="3"><div><b>Taha Ali</b><span>SOFTWARE LOGIC</span></div></div>
+  <div class="solo" data-n="4"><div><b>Abdulaziz Sami</b><span>TESTING &amp; RESULTS</span></div></div>
+  <div class="team-net" data-at="8200">
+    <p class="tag" style="position:absolute;top:120px;left:0;right:0;text-align:center;font-size:22px;letter-spacing:8px">THE TEAM BEHIND THE INTELLIGENCE</p>
+    <svg viewBox="0 0 1600 900" width="1600" height="900" style="position:absolute;inset:0" aria-hidden="true">
+      <path class="trace draw" d="M800 330L380 560L640 680L960 680L1220 560L800 330"/>
+      <path class="trace draw" style="--d:.4s" d="M800 330L640 680M800 330L960 680M380 560L1220 560"/>
+    </svg>
+    <div class="member lead" style="left:800px;top:330px"><div class="dot"></div><b>Ibrahim Mohamed</b><span>TEAM LEADER</span></div>
+    <div class="member" style="left:380px;top:560px"><div class="dot"></div><b>Ahmed Tarek</b></div>
+    <div class="member" style="left:640px;top:680px"><div class="dot"></div><b>Sohaila Hossam</b></div>
+    <div class="member" style="left:960px;top:680px"><div class="dot"></div><b>Taha Ali</b></div>
+    <div class="member" style="left:1220px;top:560px"><div class="dot"></div><b>Abdulaziz Sami</b></div>
+  </div>
+</section>
+
+<section class="scene solid" id="title" data-title="Title" data-bg="dust" data-music="0.4">
+  <div class="title-wrap">
+    <h1 class="split">SMART PARKING<br>MANAGEMENT SYSTEM</h1>
+    <div class="sub" data-at="2600">PROJECT 34 — EMBEDDED SYSTEMS</div>
+    <div class="plat" data-at="3200">Arduino Uno R3 · simulated in Wokwi</div>
+    <div class="hline"></div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     PART 2 - 1. IBRAHIM MOHAMED (Team Leader)
+     ====================================================================== -->
+<section class="scene solid divider" id="ibrahim" data-title="Ibrahim Mohamed" data-bg="dust" data-music="0.2">
+  <div class="who">
+    <span class="tag">PRESENTER 01</span>
+    <b>Ibrahim<br>Mohamed</b>
+    <span>TEAM LEADER</span>
+    <div class="order"><i class="me"></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <ol>
+    <li>Introduction &amp; the problem</li>
+    <li>Project objectives</li>
+    <li>System architecture</li>
+    <li>Arduino Uno &amp; the main components</li>
+    <li>How the system works</li>
+    <li>Extra features — part 1</li>
+  </ol>
+</section>
+
+<section class="scene solid slide" id="problem" data-title="The problem" data-speaker="Ibrahim Mohamed" data-role="TEAM LEADER">
+  <header><span class="tag">THE PROBLEM</span>
+    <h2>Drivers can't see inside a garage. <em>So they guess.</em></h2>
+    <p class="lede">Without a counter at the gate, a driver only finds out the garage is full after entering it.</p>
+  </header>
+  <div class="grid g4">
+    <div class="card" data-beat="1"><span class="k">01</span><h3>Time lost</h3><p>Drivers circle inside looking for a space that may not exist.</p></div>
+    <div class="card" data-beat="2"><span class="k">02</span><h3>Queues at the gate</h3><p>Cars that should have been turned away block the cars behind them.</p></div>
+    <div class="card" data-beat="3"><span class="k">03</span><h3>Manual counting</h3><p>A person with a notebook gets tired, loses count, and goes home at night.</p></div>
+    <div class="card" data-beat="4"><span class="k">04</span><h3>No information</h3><p>Nobody can tell how many spaces are free without walking the floor.</p></div>
+  </div>
+  <p class="cine" data-beat="5" style="position:static;padding:0;margin-top:64px;text-align:left;font-size:40px">Our answer: a garage that <em>counts, decides and tells you</em> — automatically.</p>
+</section>
+
+<section class="scene solid slide" id="objectives" data-title="Objectives" data-speaker="Ibrahim Mohamed" data-role="TEAM LEADER">
+  <header><span class="tag">PROJECT OBJECTIVES</span>
+    <h2>Project 34 asks for three things. <em>We delivered all three.</em></h2>
+  </header>
+  <div class="grid g3">
+    <div class="card hot"><span class="k">REQUIRED</span><h3>Entrance &amp; exit sensors</h3><p>An ultrasonic sensor at each gate detects every vehicle that comes in or goes out.</p></div>
+    <div class="card hot"><span class="k">REQUIRED</span><h3>Available spaces on an LCD</h3><p>A 16x2 LCD always shows the parked count, the capacity and the free spaces.</p></div>
+    <div class="card hot"><span class="k">REQUIRED</span><h3>Adjustable capacity</h3><p>The capacity is set from a keypad, protected by a password, from 1 to 99.</p></div>
+  </div>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card" data-beat="1"><span class="k">RULE</span><h3>Never below zero</h3><p>An exit with no cars inside is refused.</p></div>
+    <div class="card" data-beat="2"><span class="k">RULE</span><h3>Never above capacity</h3><p>When the garage is full, the entrance stays closed.</p></div>
+    <div class="card" data-beat="3"><span class="k">PLATFORM</span><h3>Wokwi + VS Code</h3><p>Built and simulated on an Arduino Uno R3 in the Wokwi simulator.</p></div>
+  </div>
+</section>
+
+<section class="scene solid slide" id="architecture" data-title="Architecture" data-speaker="Ibrahim Mohamed" data-role="TEAM LEADER">
+  <header><span class="tag">SYSTEM ARCHITECTURE</span>
+    <h2>Inputs. <em>One brain.</em> Outputs.</h2>
+  </header>
+  <div class="flow3" style="margin-top:40px">
+    <div data-beat="1">
+      <span class="tag" style="display:block;margin-bottom:16px">INPUTS</span>
+      <div class="mod">2× HC-SR04<small>ultrasonic distance · entrance + exit</small></div>
+      <div class="mod">Keypad 4x4<small>password + admin menu</small></div>
+    </div>
+    <div class="arrow" data-beat="2"><i></i></div>
+    <div class="cpu" data-beat="2">
+      <b>Arduino Uno R3</b>
+      <span class="tag">ATMEGA328P</span>
+      <ul><li>16 MHz clock</li><li>32 KB flash · 2 KB SRAM</li><li>1 KB EEPROM</li></ul>
+    </div>
+    <div class="arrow" data-beat="3"><i></i></div>
+    <div data-beat="3">
+      <span class="tag" style="display:block;margin-bottom:16px">OUTPUTS</span>
+      <div class="mod">2× Servo motor<small>entrance + exit barriers</small></div>
+      <div class="mod">LCD 16x2 · I2C<small>status and messages</small></div>
+      <div class="mod">3 LEDs + buzzer<small>LEDs driven through a 74HC595</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene solid slide" id="components" data-title="Components" data-speaker="Ibrahim Mohamed" data-role="TEAM LEADER">
+  <header><span class="tag">ARDUINO UNO &amp; MAIN COMPONENTS</span>
+    <h2>Nine parts. <em>Every one has a job.</em></h2>
+  </header>
+  <div class="grid g4">
+    <div class="card hot"><span class="k">BRAIN</span><h3>Arduino Uno R3</h3><p>Reads every input, runs the rules, drives every output.</p></div>
+    <div class="card"><span class="k">EYES ×2</span><h3>HC-SR04</h3><p>Measures distance with sound to see a car at each gate.</p></div>
+    <div class="card"><span class="k">HANDS ×2</span><h3>Servo motors</h3><p>Lift the barrier arm: 0° closed, 90° open.</p></div>
+    <div class="card"><span class="k">FACE</span><h3>LCD 16x2 I2C</h3><p>Parked cars, capacity and free spaces, on 2 wires.</p></div>
+    <div class="card"><span class="k">CONTROL</span><h3>Keypad 4x4</h3><p>Password-protected admin menu.</p></div>
+    <div class="card"><span class="k">STATUS</span><h3>3 LEDs + 220 Ω</h3><p>Green, yellow, red — the garage at a glance.</p></div>
+    <div class="card"><span class="k">VOICE</span><h3>Buzzer</h3><p>A different tone for every event.</p></div>
+    <div class="card"><span class="k">EXTRA</span><h3>74HC595</h3><p>Shift register that gives us more output pins.</p></div>
+  </div>
+</section>
+
+<section class="scene solid slide" id="how" data-title="How it works" data-speaker="Ibrahim Mohamed" data-role="TEAM LEADER">
+  <header><span class="tag">HOW IT WORKS</span>
+    <h2>One car. <em>Five steps.</em></h2>
+    <p class="lede">Press → to follow one vehicle through the entrance.</p>
+  </header>
+  <div class="steps">
+    <div class="step" data-beat="1"><span class="n">01 · DETECT</span><h4>Car arrives</h4><p>The entrance sensor reads under 50 cm three times in a row.</p></div>
+    <div class="step" data-beat="2"><span class="n">02 · DECIDE</span><h4>Space free?</h4><p>Allowed only if parked cars &lt; capacity.</p></div>
+    <div class="step" data-beat="3"><span class="n">03 · ACT</span><h4>Gate opens</h4><p>The servo turns to 90°. If full: gate stays shut, buzzer warns.</p></div>
+    <div class="step" data-beat="4"><span class="n">04 · COUNT</span><h4>Car passes</h4><p>The sensor reads over 70 cm five times → counted once, gate closes.</p></div>
+    <div class="step" data-beat="5"><span class="n">05 · RESPOND</span><h4>Everyone knows</h4><p>LCD and LEDs update; the new count is saved to EEPROM.</p></div>
+  </div>
+  <p class="lede" data-beat="6" style="margin-top:40px">The exit works the same way in reverse — <b style="color:var(--g)">independently, at the same time.</b></p>
+</section>
+
+<section class="scene solid slide" id="extras" data-title="Extra features" data-speaker="Ibrahim Mohamed" data-role="TEAM LEADER">
+  <header><span class="tag">BEYOND THE REQUIREMENTS</span>
+    <h2>The basics were the start. <em>Here's what we added.</em></h2>
+  </header>
+  <div class="grid g2" style="gap:40px">
+    <div class="card hot">
+      <span class="k">PART 1 · IBRAHIM MOHAMED</span>
+      <ul class="clean">
+        <li><span class="chk">01</span>Automatic servo gates</li>
+        <li><span class="chk">02</span>Intelligent LED indicators</li>
+        <li><span class="chk">03</span>Buzzer tones with priorities</li>
+        <li><span class="chk">04</span>Password-protected admin menu</li>
+      </ul>
+    </div>
+    <div class="card" data-beat="1">
+      <span class="k">PART 2 · AHMED TAREK</span>
+      <ul class="clean">
+        <li><span class="chk">05</span>EEPROM persistence</li>
+        <li><span class="chk">06</span>Parking statistics</li>
+        <li><span class="chk">07</span>74HC595 output expansion</li>
+        <li><span class="chk">08</span>RAM optimization · F() + PROGMEM</li>
+        <li><span class="chk">09</span>Custom ultrasonic measurement</li>
+        <li><span class="chk">10</span>Serial event logging</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="scene solid slide" id="gates" data-title="Gates and LEDs" data-speaker="Ibrahim Mohamed" data-role="EXTRA FEATURES · PART 1">
+  <header><span class="tag">EXTRA 01 + 02 · SERVO GATES &amp; INTELLIGENT LEDS</span>
+    <h2>The gate only opens <em>when there's room.</em></h2>
+  </header>
+  <div class="grid g2" style="gap:60px;align-items:start">
+    <div id="ledPanel">
+      <div class="lcd"><div></div><div></div></div>
+      <div class="leds"><div class="led g"></div><div class="led y"></div><div class="led r"></div></div>
+      <div class="lbl"><span>Parked cars</span><span id="occLbl" class="mono">00 / 10</span></div>
+      <input id="occ" type="range" min="0" max="10" value="2" aria-label="Parked cars">
+      <ul class="clean" style="margin-top:10px">
+        <li><span class="chk" style="color:#39FF88">●</span>Green — more than half the spaces free</li>
+        <li><span class="chk" style="color:#ffd23f">●</span>Yellow — half or fewer free</li>
+        <li><span class="chk" style="color:#ff4f45">●</span>Red — garage full · only one LED is ever on</li>
+      </ul>
+    </div>
+    <div>
+      <svg id="gateSvg" viewBox="0 0 640 380" width="640" height="380" aria-label="Entrance barrier">
+        <rect width="640" height="380" rx="18" fill="#08110c" stroke="rgba(57,255,136,.22)"/>
+        <rect x="0" y="250" width="640" height="70" fill="#101a14"/>
+        <path d="M0 285H640" stroke="rgba(242,245,243,.25)" stroke-width="3" stroke-dasharray="20 18"/>
+        <rect x="236" y="170" width="28" height="90" rx="4" fill="#5d6a63"/>
+        <line class="arm" x1="250" y1="180" x2="560" y2="180" stroke="#ff5a4f" stroke-width="14" stroke-linecap="round" style="transform-origin:250px 180px"/>
+        <circle cx="250" cy="180" r="14" fill="#9AA6A0"/>
+        <text id="angle" x="30" y="60" fill="#39FF88" font-size="22" style="font-family:var(--tech)">SERVO 0° · CLOSED</text>
+        <g id="gateCar" style="transform:translateX(-140px)"><rect x="0" y="262" width="120" height="48" rx="12" fill="#5b8cff"/><rect x="80" y="268" width="22" height="36" rx="5" fill="#bfe3ff"/></g>
+      </svg>
+      <div class="btns" style="margin-top:20px"><button class="btn" id="gateGo" type="button">A vehicle arrives</button></div>
+      <p class="note" style="margin-top:14px">Servo on D10 (entrance) and D11 (exit) · 0° closed, 90° open · closes after the car has fully passed.</p>
+    </div>
+  </div>
+</section>
+
+<section class="scene solid slide" id="buzzer" data-title="Buzzer tones" data-speaker="Ibrahim Mohamed" data-role="EXTRA FEATURES · PART 1">
+  <header><span class="tag">EXTRA 03 · BUZZER TONES &amp; PRIORITIES</span>
+    <h2>Every event <em>sounds different.</em></h2>
+    <p class="lede">A more important alert interrupts a less important one. And a waiting car hears the "full" alert <b style="color:var(--ink)">once</b> — not on every reading.</p>
+  </header>
+  <div class="tones">
+    <div class="row"><span class="tag">PRIO</span><span class="tag">EVENT</span><span class="tag">TONE</span><span class="tag">PATTERN</span><span></span></div>
+    <div class="row" data-tone="full"><span class="p">5</span><b>Entry refused — garage full</b><span class="hz">2000 Hz · 3×120 ms</span><span class="bars"><i style="width:36px"></i><i class="s" style="width:24px"></i><i style="width:36px"></i><i class="s" style="width:24px"></i><i style="width:36px"></i></span><button class="btn ghost" type="button">▶ Play</button></div>
+    <div class="row" data-tone="invalid"><span class="p">4</span><b>Exit refused — no cars inside</b><span class="hz">400 Hz · 2×500 ms</span><span class="bars"><i style="width:110px"></i><i class="s" style="width:32px"></i><i style="width:110px"></i></span><button class="btn ghost" type="button">▶ Play</button></div>
+    <div class="row" data-tone="error"><span class="p">3</span><b>Wrong password / invalid value</b><span class="hz">300 Hz · 700 ms</span><span class="bars"><i style="width:150px"></i></span><button class="btn ghost" type="button">▶ Play</button></div>
+    <div class="row" data-tone="ok"><span class="p">2</span><b>Entry / exit allowed</b><span class="hz">1500 Hz · 80 ms</span><span class="bars"><i style="width:20px"></i></span><button class="btn ghost" type="button">▶ Play</button></div>
+    <div class="row" data-tone="key"><span class="p">1</span><b>Keypad click</b><span class="hz">2500 Hz · 30 ms</span><span class="bars"><i style="width:8px"></i></span><button class="btn ghost" type="button">▶ Play</button></div>
+  </div>
+  <p class="note" style="margin-top:20px">Played with tone() on A0 and timed with millis() — the buzzer never blocks the rest of the program.</p>
+</section>
+
+<section class="scene solid slide" id="admin" data-title="Admin menu" data-speaker="Ibrahim Mohamed" data-role="EXTRA FEATURES · PART 1">
+  <header><span class="tag">EXTRA 04 · PASSWORD-PROTECTED ADMIN MENU</span>
+    <h2>Only the operator <em>changes the rules.</em></h2>
+  </header>
+  <div class="grid" style="grid-template-columns:auto minmax(0,1fr);gap:60px;align-items:start" id="adminPanel">
+    <div>
+      <div class="lcd" style="width:520px"><div></div><div></div></div>
+      <div style="display:flex;gap:30px;margin-top:24px;align-items:start">
+        <div class="kp"></div>
+        <div class="btns" style="flex-direction:column">
+          <button class="btn" type="button" id="admLogin">A 1234 #</button>
+          <button class="btn ghost" type="button" id="admCap">1 → 15 → #</button>
+          <button class="btn ghost" type="button" id="admBad">A 9999 #</button>
+          <button class="btn ghost" type="button" id="admExit">D</button>
+        </div>
+      </div>
+    </div>
+    <ul class="clean">
+      <li><b>A</b> → password <b>1234</b> → <b>#</b> opens the menu</li>
+      <li>Digits show as <b>****</b> on the LCD and in the Serial log</li>
+      <li><b>1</b> capacity 1–99, never below the cars inside</li>
+      <li><b>2</b> reset stats · <b>3/4</b> totals · <b>5</b> reset count</li>
+      <li><b>6</b> restart (watchdog reset) · <b>D</b> exit · <b>*</b> back</li>
+      <li>Closes by itself after <b>30 s</b> without a key</li>
+      <li>The gates keep working while the menu is open</li>
+    </ul>
+  </div>
+  <div class="foot"><span class="note">Try the keypad — it runs the same menu as the firmware.</span><span class="next">NEXT · <b>AHMED TAREK</b></span></div>
+</section>
+
+<!-- ======================================================================
+     2. AHMED TAREK - extra features part 2
+     ====================================================================== -->
+<section class="scene solid divider" id="ahmed" data-title="Ahmed Tarek" data-bg="dust" data-music="0.2">
+  <div class="who">
+    <span class="tag">PRESENTER 02</span>
+    <b>Ahmed<br>Tarek</b>
+    <span>EXTRA FEATURES · PART 2</span>
+    <div class="order"><i></i><i class="me"></i><i></i><i></i><i></i></div>
+  </div>
+  <ol>
+    <li>EEPROM persistence</li>
+    <li>Parking statistics</li>
+    <li>74HC595 output expansion</li>
+    <li>RAM optimization</li>
+    <li>Custom ultrasonic measurement</li>
+    <li>Serial logging &amp; technical challenges</li>
+  </ol>
+</section>
+
+<section class="scene solid slide" id="eeprom" data-title="EEPROM" data-speaker="Ahmed Tarek" data-role="EXTRA FEATURES · PART 2">
+  <header><span class="tag">EXTRA 05 · EEPROM PERSISTENCE</span>
+    <h2>Power goes out. <em>The count survives.</em></h2>
+    <p class="lede">13 bytes in EEPROM. On a save, only the bytes that actually changed are written.</p>
+  </header>
+  <div class="bytes" id="eeBytes"></div>
+  <div class="grid g2" style="gap:40px;margin-top:26px">
+    <div>
+      <div class="btns"><button class="btn" id="eeCar" type="button">A car enters</button><button class="btn ghost" id="eeIdle" type="button">Nothing changes</button><button class="btn ghost" id="eeReset" type="button">Reset</button></div>
+      <p class="cine" id="eeOut" style="position:static;padding:0;text-align:left;font-size:34px;margin-top:26px">&nbsp;</p>
+    </div>
+    <ul class="clean">
+      <li><b>Validated on boot:</b> magic, version, checksum, capacity 1–99, cars ≤ capacity</li>
+      <li><b>If anything is wrong:</b> safe defaults — capacity 10, garage empty</li>
+      <li><b>Why it matters:</b> each EEPROM cell is rated for ~100,000 writes</li>
+    </ul>
+  </div>
+</section>
+
+<section class="scene solid slide" id="stats" data-title="Statistics" data-speaker="Ahmed Tarek" data-role="EXTRA FEATURES · PART 2">
+  <header><span class="tag">EXTRA 06 · PARKING STATISTICS</span>
+    <h2>Five numbers <em>tell the whole story.</em></h2>
+  </header>
+  <div class="grid g5">
+    <div class="card" data-beat="1"><span class="k">PARKED</span><div class="big-num">07</div></div>
+    <div class="card" data-beat="1"><span class="k">AVAILABLE</span><div class="big-num">03</div></div>
+    <div class="card" data-beat="1"><span class="k">CAPACITY</span><div class="big-num">10</div></div>
+    <div class="card" data-beat="2"><span class="k">TOTAL ENTRIES</span><div class="big-num">23</div></div>
+    <div class="card" data-beat="2"><span class="k">TOTAL EXITS</span><div class="big-num">16</div></div>
+  </div>
+  <p class="note" style="margin-top:14px">Example values, for illustration.</p>
+  <ul class="clean" style="margin-top:30px" data-beat="3">
+    <li>Live on the LCD: <b>parked / capacity</b> and <b>available</b></li>
+    <li>Admin menu <b>3</b> and <b>4</b> show total entries and exits · <b>2</b> resets them</li>
+    <li>All of them are stored in EEPROM — they survive a restart</li>
+  </ul>
+</section>
+
+<section class="scene solid slide" id="shift" data-title="74HC595" data-speaker="Ahmed Tarek" data-role="EXTRA FEATURES · PART 2">
+  <header><span class="tag">EXTRA 07 · 74HC595 OUTPUT EXPANSION</span>
+    <h2>We ran out of pins. <em>So we made more.</em></h2>
+  </header>
+  <div class="grid g2" style="gap:70px">
+    <div>
+      <div class="lbl"><span>Free pins on the Uno (D0/D1 kept for Serial)</span><span>16</span></div>
+      <div class="hbar"><i data-w="70%"></i><span>16</span></div>
+      <div class="lbl"><span>Pins our parts need</span><span>19</span></div>
+      <div class="hbar"><i class="red" data-w="83%"></i><span>19</span></div>
+      <div class="lbl"><span>Uno pins used by the 74HC595</span><span>3 → 8 outputs</span></div>
+      <div class="hbar"><i data-w="13%"></i><span>3</span></div>
+    </div>
+    <table class="pins">
+      <tr><th>OUTPUT</th><th>DRIVES</th></tr>
+      <tr><td>Q0</td><td>Green LED</td></tr>
+      <tr><td>Q1</td><td>Yellow LED</td></tr>
+      <tr><td>Q2</td><td>Red LED</td></tr>
+      <tr><td>Q3</td><td>Entrance sensor TRIG</td></tr>
+      <tr><td>Q4</td><td>Exit sensor TRIG</td></tr>
+      <tr><td>A1 A2 A3</td><td>DS · SHCP · STCP from the Uno</td></tr>
+    </table>
+  </div>
+  <div class="grid g2" style="gap:22px;margin-top:30px" data-beat="1">
+    <div class="card hot"><span class="k">THE RISK</span><p>Sending a TRIG pulse rewrites all 8 outputs. Could the LEDs flicker?</p></div>
+    <div class="card hot"><span class="k">MEASURED IN OUR TESTS</span><p><b style="color:var(--ink)">0 LED glitches in 4,996 TRIG updates.</b> TRIG pulse 131–139 µs (the sensor needs ≥10 µs).</p></div>
+  </div>
+</section>
+
+<section class="scene solid slide" id="ram" data-title="RAM" data-speaker="Ahmed Tarek" data-role="EXTRA FEATURES · PART 2">
+  <header><span class="tag">EXTRA 08 · RAM OPTIMIZATION</span>
+    <h2>2 KB of RAM. <em>Every byte counts.</em></h2>
+  </header>
+  <div class="grid g2" style="gap:70px">
+    <div>
+      <div class="lbl"><span>RAM before</span><span>74%</span></div>
+      <div class="hbar"><i class="red" data-w="74%"></i><span>74%</span></div>
+      <div class="lbl"><span>RAM after</span><span>43% · 883 bytes</span></div>
+      <div class="hbar"><i data-w="43%"></i><span>43%</span></div>
+      <div class="lbl"><span>Flash (program)</span><span>49% · 16,066 bytes</span></div>
+      <div class="hbar"><i data-w="49%"></i><span>49%</span></div>
+      <p class="lede" style="font-size:19px">Text strings were moved from RAM into flash, which has 32 KB.</p>
+    </div>
+    <div>
+<code class="block"><span class="c">// before: the text is copied into RAM</span>
+Serial.println("[ADMIN] access granted");
+
+<span class="c">// after: the text stays in flash</span>
+Serial.println(<span class="h">F(</span>"[ADMIN] access granted"<span class="h">)</span>);
+
+<span class="c">// menu items stored in flash</span>
+const char MENU_1[] <span class="h">PROGMEM</span> = "1 Set capacity";
+
+<span class="c">// formatting straight from flash</span>
+<span class="h">snprintf_P</span>(line, sizeof(line),
+           <span class="h">PSTR(</span>"Parking: %02u/%02u"<span class="h">)</span>, ...);</code>
+    </div>
+  </div>
+</section>
+
+<section class="scene solid slide" id="ultra" data-title="Ultrasonic measurement" data-speaker="Ahmed Tarek" data-role="EXTRA FEATURES · PART 2">
+  <header><span class="tag">EXTRA 09 · CUSTOM ULTRASONIC MEASUREMENT</span>
+    <h2>Our tests found a bug. <em>We fixed it.</em></h2>
+  </header>
+  <div class="grid g2" style="gap:40px">
+    <div class="card" data-beat="1"><span class="k">THE PROBLEM</span><h3>pulseIn() missed the echo</h3>
+      <p>The TRIG pulse goes through the 74HC595, so it ends about 100 µs later. If the echo had already started, pulseIn() waited for the next one and gave up — the car read as "&gt;200 cm".</p></div>
+    <div class="card hot" data-beat="2"><span class="k">THE FIX</span><h3>Our own measurement with micros()</h3>
+      <p>It accepts an echo that is already HIGH, waits at most 5 ms for it to start and 12 ms (~2 m) for it to end. No echo = "nothing there".</p></div>
+  </div>
+  <div class="grid g3" style="margin-top:26px" data-beat="3">
+    <div class="card"><span class="k">ANTI-CROSSTALK</span><p>The two sensors take turns: one reading every 30 ms.</p></div>
+    <div class="card"><span class="k">FILTERED</span><p>3 readings to detect, 5 readings to clear.</p></div>
+    <div class="card"><span class="k">VERIFIED</span><p>All detection tests pass with echo delays of 0 µs and 200 µs.</p></div>
+  </div>
+</section>
+
+<section class="scene solid slide" id="serial" data-title="Serial logging" data-speaker="Ahmed Tarek" data-role="EXTRA FEATURES · PART 2">
+  <header><span class="tag">EXTRA 10 · SERIAL EVENT LOGGING</span>
+    <h2>Every decision <em>leaves a trace.</em></h2>
+  </header>
+  <div class="term" id="term"><div class="bar"><i></i><i></i><i></i></div><div id="termOut"></div></div>
+</section>
+
+<section class="scene solid slide" id="challenges" data-title="Technical challenges" data-speaker="Ahmed Tarek" data-role="EXTRA FEATURES · PART 2">
+  <header><span class="tag">TECHNICAL CHALLENGES</span>
+    <h2>What went wrong — <em>and how we solved it.</em></h2>
+  </header>
+  <div class="grid g3">
+    <div class="card" data-beat="1"><span class="k">PINS</span><h3>19 needed, 16 free</h3><p>→ 74HC595 shift register.</p></div>
+    <div class="card" data-beat="2"><span class="k">SENSOR</span><h3>pulseIn() missed echoes</h3><p>→ custom micros() measurement.</p></div>
+    <div class="card" data-beat="3"><span class="k">MEMORY</span><h3>RAM at 74%</h3><p>→ F(), PROGMEM, snprintf_P → 43%.</p></div>
+    <div class="card" data-beat="4"><span class="k">SIMULATOR</span><h3>RESET pin not simulated in Wokwi</h3><p>→ "6 Restart" in the admin menu, using the watchdog.</p></div>
+    <div class="card" data-beat="5"><span class="k">COUNTING</span><h3>One car, counted twice?</h3><p>→ hysteresis + a state machine that counts once.</p></div>
+    <div class="card" data-beat="6"><span class="k">EEPROM WEAR</span><h3>Limited write cycles</h3><p>→ write only the bytes that changed.</p></div>
+  </div>
+  <div class="foot"><span></span><span class="next">NEXT · <b>SOHAILA HOSSAM</b></span></div>
+</section>
+
+<!-- ======================================================================
+     3. SOHAILA HOSSAM - hardware & circuit
+     ====================================================================== -->
+<section class="scene solid divider" id="sohaila" data-title="Sohaila Hossam" data-bg="dust" data-music="0.2">
+  <div class="who">
+    <span class="tag">PRESENTER 03</span>
+    <b>Sohaila<br>Hossam</b>
+    <span>HARDWARE &amp; CIRCUIT</span>
+    <div class="order"><i></i><i></i><i class="me"></i><i></i><i></i></div>
+  </div>
+  <ol>
+    <li>Arduino Uno R3</li>
+    <li>2× HC-SR04 ultrasonic sensors</li>
+    <li>2× servo motors · LCD I2C · keypad</li>
+    <li>LEDs, resistors &amp; buzzer</li>
+    <li>74HC595 connections</li>
+    <li>Pin connections</li>
+  </ol>
+</section>
+
+<section class="scene solid slide" id="hw" data-title="Hardware" data-speaker="Sohaila Hossam" data-role="HARDWARE &amp; CIRCUIT">
+  <header><span class="tag">THE HARDWARE</span>
+    <h2>Each part, <em>and how it talks to the Uno.</em></h2>
+  </header>
+  <div class="grid g4">
+    <div class="card hot"><span class="k">ARDUINO UNO R3</span><h3>ATmega328P</h3><p>5 V logic. Every part shares its 5 V and GND.</p></div>
+    <div class="card"><span class="k">HC-SR04 ×2</span><h3>Ultrasonic</h3><p>TRIG starts a 40 kHz burst; the ECHO pulse width gives the distance.</p></div>
+    <div class="card"><span class="k">SERVO ×2</span><h3>Barriers</h3><p>A 50 Hz pulse sets the angle: 0° closed, 90° open.</p></div>
+    <div class="card"><span class="k">LCD 16x2 · I2C</span><h3>Address 0x27</h3><p>Only 2 data wires — SDA and SCL.</p></div>
+    <div class="card"><span class="k">KEYPAD 4x4</span><h3>8-wire matrix</h3><p>4 rows × 4 columns, scanned by the library.</p></div>
+    <div class="card"><span class="k">LEDS + 220 Ω</span><h3>Green · yellow · red</h3><p>Each LED has a resistor in series to limit its current.</p></div>
+    <div class="card"><span class="k">BUZZER</span><h3>On A0</h3><p>Driven by tone() with a square wave.</p></div>
+    <div class="card"><span class="k">74HC595</span><h3>Shift register</h3><p>3 pins in, 8 latched outputs out.</p></div>
+  </div>
+</section>
+
+<section class="scene solid slide" id="circuit" data-title="Circuit" data-speaker="Sohaila Hossam" data-role="HARDWARE &amp; CIRCUIT">
+  <header style="margin-bottom:10px"><span class="tag">THE CIRCUIT</span>
+    <h2>Every wire <em>has a reason.</em></h2>
+  </header>
+  <svg viewBox="0 0 1380 600" width="1380" height="600" aria-label="Block diagram of the circuit">
+    <g fill="none" stroke-width="2.5">
+      <path class="trace draw" style="--d:.2s" d="M560 150H330"/>
+      <path class="trace draw" style="--d:.4s" d="M560 230H330"/>
+      <path class="trace draw" style="--d:.6s" d="M560 330H330"/>
+      <path class="trace draw" style="--d:.8s" d="M560 450H330"/>
+      <path class="trace draw" style="--d:1s" d="M820 150H1050"/>
+      <path class="trace draw" style="--d:1.2s" d="M820 300H1050"/>
+      <path class="trace draw" style="--d:1.4s" d="M820 450H1050"/>
+      <path class="trace draw" style="--d:1.6s" d="M1180 380V200L310 200V170"/>
+    </g>
+    <rect class="chip-body" x="560" y="90" width="260" height="420" rx="16"/>
+    <text class="chip-text" x="690" y="290" text-anchor="middle">ARDUINO</text>
+    <text class="chip-text" x="690" y="320" text-anchor="middle">UNO R3</text>
+    <g class="node-sub" style="font-size:15px;fill:#9AA6A0">
+      <text x="575" y="145">D12 D13</text><text x="575" y="225">D2–D9</text><text x="575" y="325">A4 A5</text><text x="575" y="445">A0</text>
+      <text x="805" y="145" text-anchor="end">D10 D11</text><text x="805" y="295" text-anchor="end">A1 A2 A3</text><text x="805" y="445" text-anchor="end">5V · GND</text>
+    </g>
+    <g>
+      <rect class="node" x="40" y="110" width="290" height="70" rx="12"/><text class="node-sub" x="185" y="153" text-anchor="middle">2× HC-SR04 · ECHO</text>
+            <rect class="node" x="40" y="215" width="290" height="70" rx="12"/><text class="node-sub" x="185" y="258" text-anchor="middle">Keypad 4x4</text>
+      <rect class="node" x="40" y="300" width="290" height="70" rx="12"/><text class="node-sub" x="185" y="343" text-anchor="middle">LCD 16x2 I2C</text>
+      <rect class="node" x="40" y="415" width="290" height="70" rx="12"/><text class="node-sub" x="185" y="458" text-anchor="middle">Buzzer</text>
+      <rect class="node" x="1050" y="110" width="290" height="70" rx="12"/><text class="node-sub" x="1195" y="153" text-anchor="middle">2× Servo (PWM)</text>
+      <rect class="node" x="1050" y="265" width="290" height="70" rx="12"/><text class="node-sub" x="1195" y="308" text-anchor="middle">74HC595</text>
+      <rect class="node" x="1050" y="415" width="290" height="70" rx="12"/><text class="node-sub" x="1195" y="458" text-anchor="middle">Power to all parts</text>
+      <rect class="node" x="1050" y="350" width="290" height="50" rx="12" style="fill:rgba(57,255,136,.08)"/><text class="node-sub" x="1195" y="382" text-anchor="middle" style="font-size:15px">Q0–Q2 LEDs · Q3/Q4 TRIG</text>
+    </g>
+    <text class="node-sub" x="445" y="192" text-anchor="middle" style="font-size:14px;fill:#39FF88">TRIG ← 74HC595 Q3/Q4</text>
+  </svg>
+</section>
+
+<section class="scene solid slide" id="pins" data-title="Pin map" data-speaker="Sohaila Hossam" data-role="HARDWARE &amp; CIRCUIT">
+  <header><span class="tag">PIN CONNECTIONS</span>
+    <h2>The full pin map — <em>matches diagram.json exactly.</em></h2>
+  </header>
+  <div class="grid g2" style="gap:60px">
+    <table class="pins">
+      <tr><th>UNO PIN</th><th>CONNECTED TO</th></tr>
+      <tr><td>D2 – D5</td><td>Keypad rows R1–R4</td></tr>
+      <tr><td>D6 – D9</td><td>Keypad columns C1–C4</td></tr>
+      <tr><td>D10</td><td>Entrance servo (PWM)</td></tr>
+      <tr><td>D11</td><td>Exit servo (PWM)</td></tr>
+      <tr><td>D12</td><td>Entrance HC-SR04 ECHO</td></tr>
+      <tr><td>D13</td><td>Exit HC-SR04 ECHO</td></tr>
+      <tr><td>A0</td><td>Buzzer (+)</td></tr>
+      <tr><td>A1 / A2 / A3</td><td>74HC595 DS / SHCP / STCP</td></tr>
+      <tr><td>A4 / A5</td><td>LCD SDA / SCL (I2C)</td></tr>
+      <tr><td>D0 / D1</td><td>Left free for the Serial Monitor</td></tr>
+    </table>
+    <table class="pins">
+      <tr><th>74HC595</th><th>CONNECTED TO</th></tr>
+      <tr><td>Q0</td><td>220 Ω → green LED → GND</td></tr>
+      <tr><td>Q1</td><td>220 Ω → yellow LED → GND</td></tr>
+      <tr><td>Q2</td><td>220 Ω → red LED → GND</td></tr>
+      <tr><td>Q3</td><td>Entrance HC-SR04 TRIG</td></tr>
+      <tr><td>Q4</td><td>Exit HC-SR04 TRIG</td></tr>
+      <tr><td>MR</td><td>5V — never cleared</td></tr>
+      <tr><td>OE</td><td>GND — outputs always enabled</td></tr>
+      <tr><td>VCC / GND</td><td>5V / GND</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="scene solid slide" id="signals" data-title="Signal types" data-speaker="Sohaila Hossam" data-role="HARDWARE &amp; CIRCUIT">
+  <header><span class="tag">SIGNAL TYPES</span>
+    <h2>Six ways <em>the parts talk.</em></h2>
+  </header>
+  <div class="grid g3">
+    <div class="card" data-beat="1"><span class="k">PULSE WIDTH IN</span><h3>ECHO</h3><p>Distance = echo time ÷ 58 (cm).</p></div>
+    <div class="card" data-beat="2"><span class="k">PWM OUT · 50 Hz</span><h3>Servo</h3><p>The pulse width sets the arm angle.</p></div>
+    <div class="card" data-beat="3"><span class="k">I2C BUS</span><h3>LCD</h3><p>Clock + data, device address 0x27.</p></div>
+    <div class="card" data-beat="4"><span class="k">SERIAL SHIFT</span><h3>74HC595</h3><p>8 bits clocked in, then latched together.</p></div>
+    <div class="card" data-beat="5"><span class="k">MATRIX SCAN</span><h3>Keypad</h3><p>Rows driven, columns read.</p></div>
+    <div class="card" data-beat="6"><span class="k">SQUARE WAVE</span><h3>Buzzer</h3><p>tone() at 300 – 2500 Hz.</p></div>
+  </div>
+  <div class="foot"><span></span><span class="next">NEXT · <b>TAHA ALI</b></span></div>
+</section>
+
+<!-- ======================================================================
+     4. TAHA ALI - software logic
+     ====================================================================== -->
+<section class="scene solid divider" id="taha" data-title="Taha Ali" data-bg="dust" data-music="0.2">
+  <div class="who">
+    <span class="tag">PRESENTER 04</span>
+    <b>Taha<br>Ali</b>
+    <span>SOFTWARE LOGIC</span>
+    <div class="order"><i></i><i></i><i></i><i class="me"></i><i></i></div>
+  </div>
+  <ol>
+    <li>Vehicle detection</li>
+    <li>Thresholds &amp; hysteresis</li>
+    <li>Counting rules</li>
+    <li>Entrance &amp; exit state machines</li>
+    <li>millis() instead of delay()</li>
+    <li>The main loop</li>
+  </ol>
+</section>
+
+<section class="scene solid slide" id="detect" data-title="Detection" data-speaker="Taha Ali" data-role="SOFTWARE LOGIC">
+  <header><span class="tag">DETECTION · THRESHOLDS · HYSTERESIS</span>
+    <h2>A car at the line <em>must not flicker.</em></h2>
+  </header>
+  <div class="zones">
+    <div style="flex:50;background:rgba(57,255,136,.16)">PRESENT<small>under 50 cm · 3 readings in a row</small></div>
+    <div style="flex:20;background:rgba(255,201,74,.12)">HOLD<small>50–70 cm · no change</small></div>
+    <div style="flex:60;background:rgba(255,255,255,.03)">CLEAR<small>over 70 cm · 5 readings in a row</small></div>
+  </div>
+  <div class="lbl" style="margin-top:30px"><span>Distance measured by the entrance sensor</span><span id="dVal" class="mono">120 cm</span></div>
+  <input id="dist" type="range" min="5" max="130" value="120" aria-label="Distance">
+  <div class="grid g3" style="margin-top:20px">
+    <div class="card"><span class="k">LIVE READING</span><h3 id="dZone">CLEAR</h3></div>
+    <div class="card"><span class="k">CONFIRM COUNTER</span><h3 id="dCount" class="mono">0</h3></div>
+    <div class="card hot"><span class="k">STATE</span><h3 id="dState">NO VEHICLE</h3></div>
+  </div>
+  <p class="note" style="margin-top:16px">Each sensor is read every 60 ms: 3 readings ≈ 180 ms to detect, 5 readings ≈ 300 ms to clear.</p>
+</section>
+
+<section class="scene solid slide" id="rules" data-title="Counting rules" data-speaker="Taha Ali" data-role="SOFTWARE LOGIC">
+  <header><span class="tag">COUNTING RULES</span>
+    <h2>availableSpaces = garageCapacity − <em>currentVehicles</em></h2>
+  </header>
+  <div class="grid g2" style="gap:30px">
+    <div class="card" data-beat="1"><span class="k">ENTRY</span><h3>Allowed only if currentVehicles &lt; garageCapacity</h3><p>Otherwise the gate stays shut and the buzzer warns once.</p></div>
+    <div class="card" data-beat="2"><span class="k">EXIT</span><h3>Allowed only if currentVehicles &gt; 0</h3><p>An exit from an empty garage is refused — the count never goes negative.</p></div>
+    <div class="card" data-beat="3"><span class="k">COUNTED ONCE</span><h3>When the car has passed</h3><p>Counted at the moment GATE_OPEN → CLOSING — not when it arrives.</p></div>
+    <div class="card" data-beat="4"><span class="k">CAPACITY</span><h3>1 – 99, never below the cars inside</h3><p>totalEntries and totalExits are kept for statistics.</p></div>
+  </div>
+</section>
+
+<section class="scene solid slide" id="sm" data-title="State machine" data-speaker="Taha Ali" data-role="SOFTWARE LOGIC">
+  <header style="margin-bottom:10px"><span class="tag">STATE MACHINE · ONE PER GATE</span>
+    <h2>Two gates. <em>Two independent brains.</em></h2>
+  </header>
+  <svg class="sm" id="smSvg" viewBox="0 0 1380 470" width="1380" height="470" aria-label="Lane state machine">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#39FF88"/></marker></defs>
+    <path class="ed" data-e="i-o" d="M250 120H440" marker-end="url(#ah)"/>
+    <path class="ed" data-e="o-c" d="M690 120H880" marker-end="url(#ah)"/>
+    <path class="ed" data-e="c-w" d="M1005 160V290" marker-end="url(#ah)"/>
+    <path class="ed" data-e="w-i" d="M880 330H140V165" marker-end="url(#ah)"/>
+    <path class="ed" data-e="i-d" d="M200 165L420 400" marker-end="url(#ah)" style="stroke-dasharray:6 6"/>
+    <path class="ed" data-e="d-o" d="M565 360V165" marker-end="url(#ah)" style="stroke-dasharray:6 6"/>
+    <path class="ed" data-e="d-i" d="M420 440H90V165" marker-end="url(#ah)" style="stroke-dasharray:6 6"/>
+    <g class="st" data-s="IDLE"><rect x="30" y="80" width="220" height="80" rx="14"/><text x="140" y="128" text-anchor="middle">IDLE</text></g>
+    <g class="st" data-s="GATE_OPEN"><rect x="440" y="80" width="250" height="80" rx="14"/><text x="565" y="128" text-anchor="middle">GATE_OPEN</text></g>
+    <g class="st" data-s="CLOSING"><rect x="880" y="80" width="250" height="80" rx="14"/><text x="1005" y="128" text-anchor="middle">CLOSING · 1 s</text></g>
+    <g class="st" data-s="COOLDOWN"><rect x="880" y="290" width="250" height="80" rx="14"/><text x="1005" y="338" text-anchor="middle">COOLDOWN · 1 s</text></g>
+    <g class="st bad" data-s="DENIED"><rect x="420" y="360" width="290" height="80" rx="14"/><text x="565" y="408" text-anchor="middle">DENIED</text></g>
+    <text class="el" x="345" y="106" text-anchor="middle">car + space</text>
+    <text class="el" x="785" y="106" text-anchor="middle">car passed → COUNT</text>
+    <text class="el" x="500" y="318" text-anchor="middle">cooldown over</text>
+    <text class="el" x="285" y="300">no space · beep once</text>
+    <text class="el" x="580" y="260">space freed</text>
+    <text class="el" x="230" y="465">car left</text>
+  </svg>
+  <div class="btns" style="margin-top:10px"><button class="btn" id="smOk" type="button">▶ Car with space</button><button class="btn ghost" id="smFull" type="button">▶ Car, garage full</button><span class="note" style="align-self:center;margin-left:14px">Entrance and exit each have their own Lane struct — neither reads the other's state.</span></div>
+</section>
+
+<section class="scene solid slide" id="millis" data-title="millis()" data-speaker="Taha Ali" data-role="SOFTWARE LOGIC">
+  <header><span class="tag">MILLIS() INSTEAD OF DELAY()</span>
+    <h2>Never stop. <em>Never wait.</em></h2>
+  </header>
+  <div class="lbl"><span>With delay(): everything else freezes while one thing waits</span><span>✕</span></div>
+  <div class="tl">
+    <i style="flex:6;background:#ff5a4f">delay(1000) — gate waits · sensors, keypad, LCD frozen</i><i style="flex:1;background:#9AA6A0">read</i><i style="flex:3;background:#ff5a4f">delay(500) …</i>
+  </div>
+  <div class="lbl"><span>With millis(): each task does a small step and returns — about every millisecond</span><span style="color:var(--g)">✓</span></div>
+  <div class="tl" id="tlGood"></div>
+<code class="block" style="margin-top:6px"><span class="c">// non-blocking: check the clock, act only when it's time</span>
+if (<span class="h">millis()</span> - lane.stateStartMs &gt;= GATE_CLOSE_TIME_MS) {
+    setLaneState(lane, LANE_COOLDOWN);
+}</code>
+</section>
+
+<section class="scene solid slide" id="loop" data-title="Main loop" data-speaker="Taha Ali" data-role="SOFTWARE LOGIC">
+  <header style="margin-bottom:0"><span class="tag">THE MAIN LOOP</span></header>
+  <div class="grid" style="grid-template-columns:620px minmax(0,1fr);gap:60px;align-items:center">
+    <div class="ring-wrap" id="ring">
+      <div style="position:absolute;inset:0;display:grid;place-content:center;text-align:center"><span class="tag">loop()</span><b style="font:700 30px var(--head);margin-top:8px">runs forever</b></div>
+    </div>
+    <div>
+      <h2 style="font:700 54px/1.08 var(--head);margin:0">Nine steps. <em style="font-style:normal;color:var(--g)">Thousands of times a second.</em></h2>
+      <p class="lede">Nothing in the loop blocks, so both gates, the keypad, the buzzer and the screen all work at the same time.</p>
+    </div>
+  </div>
+  <div class="foot"><span></span><span class="next">NEXT · <b>ABDULAZIZ SAMI</b></span></div>
+</section>
+
+<!-- ======================================================================
+     5. ABDULAZIZ SAMI - testing & results
+     ====================================================================== -->
+<section class="scene solid divider" id="abdulaziz" data-title="Abdulaziz Sami" data-bg="dust" data-music="0.2">
+  <div class="who">
+    <span class="tag">PRESENTER 05</span>
+    <b>Abdulaziz<br>Sami</b>
+    <span>TESTING &amp; RESULTS</span>
+    <div class="order"><i></i><i></i><i></i><i></i><i class="me"></i></div>
+  </div>
+  <ol>
+    <li>How we tested</li>
+    <li>Automated results · 45/45</li>
+    <li>The 11 required scenarios</li>
+    <li>Demonstration</li>
+    <li>Limitations</li>
+    <li>Future improvements</li>
+  </ol>
+</section>
+
+<section class="scene solid slide" id="testing" data-title="How we tested" data-speaker="Abdulaziz Sami" data-role="TESTING &amp; RESULTS">
+  <header><span class="tag">HOW WE TESTED</span>
+    <h2>We ran the real firmware <em>on an emulated chip.</em></h2>
+  </header>
+  <div class="steps" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+    <div class="step" data-beat="1"><span class="n">01</span><h4>sketch.ino</h4><p>The exact code we submit.</p></div>
+    <div class="step" data-beat="2"><span class="n">02</span><h4>Arduino CLI</h4><p>Compiled to the real .hex for the Uno.</p></div>
+    <div class="step" data-beat="3"><span class="n">03</span><h4>avr8js</h4><p>Runs the .hex instruction by instruction — the AVR engine Wokwi is built on.</p></div>
+    <div class="step" data-beat="4"><span class="n">04</span><h4>Automated checks</h4><p>Simulated cars, keys and power cycles; every result is checked.</p></div>
+  </div>
+  <div class="card" style="margin-top:30px" data-beat="5"><span class="k">BEING HONEST</span><p>The sensor, LCD, keypad and shift-register models in these tests were written by us from the datasheets — they are not Wokwi's. That's why every scenario is also checked by hand in Wokwi.</p></div>
+</section>
+
+<section class="scene solid slide" id="results" data-title="Results" data-speaker="Abdulaziz Sami" data-role="TESTING &amp; RESULTS">
+  <header><span class="tag">AUTOMATED TEST RESULTS</span>
+    <h2><em>45 / 45</em> tests passed.</h2>
+    <p class="lede">Every suite was run twice: with an echo delay of 0 µs and of 200 µs.</p>
+  </header>
+  <div class="res"><b>Detection &amp; counting</b><div class="hbar" style="margin:0"><i data-w="100%"></i></div><span class="v">15/15</span></div>
+  <div class="res"><b>Gates, LEDs &amp; buzzer</b><div class="hbar" style="margin:0"><i data-w="100%"></i></div><span class="v">9/9</span></div>
+  <div class="res"><b>Keypad, admin &amp; EEPROM</b><div class="hbar" style="margin:0"><i data-w="100%"></i></div><span class="v">21/21</span></div>
+  <div class="grid g4" style="margin-top:36px">
+    <div class="card"><span class="k">LED GLITCHES</span><h3>0 in 4,996</h3><p>TRIG updates</p></div>
+    <div class="card"><span class="k">EEPROM WRITES</span><h3>3 bytes</h3><p>per car · 0 when idle</p></div>
+    <div class="card"><span class="k">FULL ALERT</span><h3>Once</h3><p>per waiting car</p></div>
+    <div class="card"><span class="k">RESTART</span><h3>Restored</h3><p>count and capacity from EEPROM</p></div>
+  </div>
+</section>
+
+<section class="scene solid slide" id="scenarios" data-title="Test scenarios" data-speaker="Abdulaziz Sami" data-role="TESTING &amp; RESULTS">
+  <header><span class="tag">THE 11 REQUIRED SCENARIOS</span>
+    <h2>Every scenario from the project sheet — <em>passed.</em></h2>
+  </header>
+  <div class="scen" id="scenList">
+    <div><i>01</i>Empty garage on start → 00/10, green<em>PASS</em></div>
+    <div><i>02</i>One car enters → ENTRY ALLOWED, 01/10<em>PASS</em></div>
+    <div><i>03</i>Several cars → +1 each time<em>PASS</em></div>
+    <div><i>04</i>Nearly full → yellow from 05/10<em>PASS</em></div>
+    <div><i>05</i>Garage full → red, GARAGE FULL<em>PASS</em></div>
+    <div><i>06</i>Entry when full → gate shut, 3 beeps once<em>PASS</em></div>
+    <div><i>07</i>A car exits → EXIT ALLOWED, −1<em>PASS</em></div>
+    <div><i>08</i>Exit when empty → NO CARS INSIDE, stays 0<em>PASS</em></div>
+    <div><i>09</i>Change capacity → saved, bad values refused<em>PASS</em></div>
+    <div><i>10</i>Restart → count &amp; capacity restored<em>PASS</em></div>
+    <div><i>11</i>Entry and exit at the same time → both counted<em>PASS</em></div>
+  </div>
+</section>
+
+<section class="scene solid slide" id="demo" data-title="Demonstration" data-speaker="Abdulaziz Sami" data-role="TESTING &amp; RESULTS">
+  <header style="margin-bottom:18px"><span class="tag">DEMONSTRATION</span>
+    <h2>Watch it <em>decide.</em></h2>
+  </header>
+  <div class="grid" style="grid-template-columns:900px minmax(0,1fr);gap:40px" id="demoPanel">
+    <svg id="demoSvg" width="900" height="460" aria-label="Garage demonstration"></svg>
+    <div>
+      <div class="lcd"><div></div><div></div></div>
+      <div class="leds" style="gap:22px;margin:20px 0"><div class="led g" style="width:46px;height:46px"></div><div class="led y" style="width:46px;height:46px"></div><div class="led r" style="width:46px;height:46px"></div></div>
+      <div class="btns"><button class="btn" id="dmIn" type="button">Car enters</button><button class="btn" id="dmOut" type="button">Car exits</button><button class="btn ghost" id="dmFill" type="button">Fill garage</button><button class="btn ghost" id="dmReset" type="button">Reset</button></div>
+      <p class="mono" id="dmLog" style="color:var(--g);font-size:17px;margin-top:18px;min-height:24px">&nbsp;</p>
+    </div>
+  </div>
+  <p class="note" style="margin-top:10px">Illustrative replay that follows the firmware's rules. The live demo runs in Wokwi.</p>
+</section>
+
+<section class="scene solid slide" id="limits" data-title="Limitations" data-speaker="Abdulaziz Sami" data-role="TESTING &amp; RESULTS">
+  <header><span class="tag">LIMITATIONS</span>
+    <h2>What it <em>can't</em> do — yet.</h2>
+  </header>
+  <div class="grid g2" style="gap:22px">
+    <div class="card" data-beat="1"><span class="k">SIMULATION ONLY</span><p>Built and tested in Wokwi and avr8js — not yet on a physical board.</p></div>
+    <div class="card" data-beat="2"><span class="k">ONE SENSOR PER GATE</span><p>It can't tell a car from a person, or which way something is moving.</p></div>
+    <div class="card" data-beat="3"><span class="k">COUNT, NOT LOCATION</span><p>It knows how many spaces are free, not which ones.</p></div>
+    <div class="card" data-beat="4"><span class="k">CAPACITY 1–99</span><p>Limited by the two digits on the 16x2 LCD.</p></div>
+    <div class="card" data-beat="5"><span class="k">LOCAL ONLY</span><p>No remote monitoring — the status is visible only at the garage.</p></div>
+    <div class="card" data-beat="6"><span class="k">FIXED PASSWORD</span><p>The admin password is set in the code (1234).</p></div>
+  </div>
+</section>
+
+<section class="scene solid slide" id="future" data-title="Future" data-speaker="Abdulaziz Sami" data-role="TESTING &amp; RESULTS">
+  <header><span class="tag">FUTURE IMPROVEMENTS</span>
+    <h2>Where it <em>goes next.</em></h2>
+  </header>
+  <div class="grid g3">
+    <div class="card" data-beat="1"><span class="k">FUTURE</span><h3>Two sensors per gate</h3><p>Detect the direction of travel and ignore pedestrians.</p></div>
+    <div class="card" data-beat="2"><span class="k">FUTURE</span><h3>Sensor per space</h3><p>Guide drivers to the exact free space.</p></div>
+    <div class="card" data-beat="3"><span class="k">FUTURE</span><h3>IoT dashboard</h3><p>e.g. an ESP32 sending the status to a phone app.</p></div>
+    <div class="card" data-beat="4"><span class="k">FUTURE</span><h3>RFID access</h3><p>Subscribers enter with a card.</p></div>
+    <div class="card" data-beat="5"><span class="k">FUTURE</span><h3>EEPROM wear levelling</h3><p>Spread writes across addresses for an even longer life.</p></div>
+    <div class="card" data-beat="6"><span class="k">FUTURE</span><h3>Physical prototype</h3><p>Build the circuit on real hardware and test it in a model garage.</p></div>
+  </div>
+  <div class="foot"><span></span><span class="next">NEXT · <b>ONE LAST DECISION</b></span></div>
+</section>
+
+<!-- ======================================================================
+     PART 3 - CINEMATIC OUTRO
+     ====================================================================== -->
+<section class="scene solid" id="status" data-title="System status" data-auto="9500" data-music="0.4">
+  <svg viewBox="0 0 1600 900" width="1600" height="900" style="position:absolute;inset:0" aria-hidden="true">
+    <rect class="chip-body" x="170" y="320" width="260" height="260" rx="14"/>
+    <text class="chip-text" x="300" y="458" text-anchor="middle">ATMEGA328P</text>
+    <path class="trace draw" d="M430 450H560"/>
+  </svg>
+  <div class="seq" style="position:absolute;left:620px;top:310px">
+    <div data-at="900">SENSOR: <span class="ok">DETECTION COMPLETE</span></div>
+    <div data-at="2400">CONTROLLER: <span class="ok">DECISION MADE</span></div>
+    <div data-at="3900">GATE: <span class="ok">ACCESS GRANTED</span></div>
+    <div data-at="5400">MEMORY: <span class="ok">DATA SAVED</span></div>
+  </div>
+</section>
+
+<section class="scene" id="journey" data-title="The way back" data-auto="10500" data-music="0.4">
+  <div class="led-core"></div>
+  <svg class="jr" viewBox="0 0 1600 900" width="1600" height="900" style="position:absolute;inset:0;transition:opacity 1s" aria-hidden="true">
+    <path class="trace" d="M800 450H1050L1130 370H1500M800 450H560L480 530H100M800 450V250L870 180V40M800 450V650L730 720V860"/>
+  </svg>
+  <div class="vignette"></div>
+  <p class="cine low" data-at="6000">From one signal… <em>to a smarter city.</em></p>
+</section>
+
+<section class="scene solid" id="decision" data-title="The last decision" data-auto="17000" data-music="0.3">
+  <div class="grid" style="position:absolute;inset:90px 110px;grid-template-columns:900px minmax(0,1fr);gap:50px;align-items:center" id="lastPanel">
+    <svg id="lastSvg" width="900" height="460" aria-hidden="true"></svg>
+    <div>
+      <div class="lcd"><div></div><div></div></div>
+      <div class="seq" style="margin-top:30px;font-size:22px">
+        <div data-at="1500">VEHICLE DETECTED...</div>
+        <div data-at="3000">CHECKING AVAILABLE SPACES...</div>
+        <div data-at="4500" class="ok">SPACE AVAILABLE. ACCESS GRANTED.</div>
+        <div data-at="11000" style="margin-top:20px">SYSTEM STATUS: <span class="ok">OPERATIONAL</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene solid" id="message" data-title="Final message" data-auto="10000" data-bg="dust" data-music="0.5">
+  <p class="cine mid big" data-at="600" style="margin-top:-110px">We didn't just build a parking counter.</p>
+  <p class="cine mid big" data-at="3400" style="margin-top:10px">We built a system that <em>thinks, decides, and responds.</em></p>
+</section>
+
+<section class="scene solid" id="thanks" data-title="Thank you" data-bg="dust" data-music="0.45">
+  <div style="position:absolute;top:110px;left:0;right:0;text-align:center">
+    <div class="title-wrap" style="position:static"><h1 class="split" style="font-size:110px">THANK YOU</h1></div>
+    <p class="plat" data-at="1600" style="font:400 26px var(--body);color:var(--mute);margin:14px 0 0">For Your Attention</p>
+    <p class="tag" data-at="2600" style="margin-top:34px;font-size:18px">SMART PARKING MANAGEMENT SYSTEM · PROJECT 34</p>
+  </div>
+  <div data-at="3600">
+    <svg viewBox="0 0 1600 900" width="1600" height="900" style="position:absolute;inset:0" aria-hidden="true">
+      <path class="trace" style="opacity:.45" d="M800 520L330 680L620 760L980 760L1270 680L800 520M800 520L620 760M800 520L980 760"/>
+    </svg>
+    <div class="member lead" style="left:800px;top:520px"><div class="dot"></div><b>Ibrahim Mohamed</b><span>TEAM LEADER</span></div>
+    <div class="member" style="left:330px;top:680px"><div class="dot"></div><b>Ahmed Tarek</b></div>
+    <div class="member" style="left:620px;top:760px"><div class="dot"></div><b>Sohaila Hossam</b></div>
+    <div class="member" style="left:980px;top:760px"><div class="dot"></div><b>Taha Ali</b></div>
+    <div class="member" style="left:1270px;top:680px"><div class="dot"></div><b>Abdulaziz Sami</b></div>
+  </div>
+</section>
+
+  </main>
+  <div id="flash"></div>
+  <div id="hud">
+    <div id="speaker"><i></i><b></b><span></span></div>
+    <div id="counter"></div>
+    <div id="progress"></div>
+    <div id="controls">
+      <button type="button" id="bPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button type="button" id="bNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+      <button type="button" id="bMute" aria-label="Mute"><svg class="on-i" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg><svg class="off-i" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg></button>
+      <button type="button" id="bFull" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 00-2 2v3M21 8V5a2 2 0 00-2-2h-3M3 16v3a2 2 0 002 2h3M16 21h3a2 2 0 002-2v-3"/></svg></button>
+    </div>
+  </div>
+</div>
+<script src="js/audio.js"></script>
+<script src="js/visuals.js"></script>
+<script src="js/engine.js"></script>
+</body>
+</html>
