@@ -30,6 +30,7 @@
   const clearTimers = () => { timers.forEach(id => id < 0 ? clearInterval(-id) : clearTimeout(id)); timers = []; };
 
   /* ---------- state ---------- */
+  const SHOW_ALL = /[?&]all\b/.test(location.search);   // index.html?all#scene shows every beat (review mode)
   let idx = -1, beat = 0, started = false;
   const cur = () => scenes[idx];
   const beatsOf = s => Math.max(0, ...$$('[data-beat]', s).map(e => +e.dataset.beat));
@@ -70,10 +71,11 @@
     $$('[data-at]', s).forEach(e => T(() => e.classList.add('on'), +e.dataset.at));
     $$('[data-out]', s).forEach(e => T(() => e.classList.add('gone'), +e.dataset.out));
     $$('.hbar i[data-w]', s).forEach(e => T(() => { e.style.width = e.dataset.w; }, 350));
-    if (opts.back) { beat = beatsOf(s); $$('[data-beat]', s).forEach(e => e.classList.add('on')); }
+    if (opts.back || SHOW_ALL) { beat = beatsOf(s); $$('[data-beat]', s).forEach(e => e.classList.add('on')); }
     if (s.dataset.auto) T(() => next(), +s.dataset.auto);
     hud(s);
-    history.replaceState(null, '', '#' + s.id);
+    applyTheme();
+    try { history.replaceState(null, '', '#' + s.id); } catch (e) { /* file:// or sandboxed frame */ }
     hooks[s.id]?.enter?.(s, opts);
   }
   function next() {
@@ -97,18 +99,19 @@
 
   /* ---------- input ---------- */
   addEventListener('keydown', e => {
-    if (e.target.matches('input,textarea')) return;      // sliders keep their arrow keys
+    const t = e.target instanceof Element ? e.target : document.body;
+    if (t.matches('input,textarea')) return;      // sliders keep their arrow keys
     SFX.init();
     switch (e.key) {
       case 'ArrowRight': case 'PageDown': case ' ': case 'Enter':
-        if (e.key === 'Enter' && e.target.closest('button')) return;
-        if (e.key === ' ' && e.target.closest('button') && started) { e.preventDefault(); next(); return; }
+        if (e.key === 'Enter' && t.closest('button')) return;
         e.preventDefault(); next(); break;
       case 'ArrowLeft': case 'PageUp': e.preventDefault(); prev(); break;
       case 'Home': if (started) go(1); break;
       case 'End': if (started) go(N - 1); break;
       case 'f': case 'F': fullscreen(); break;
       case 'm': case 'M': toggleMute(); break;
+      case 'l': case 'L': toggleTheme(); break;
     }
   });
   $$('input[type=range]').forEach(r => r.addEventListener('change', () => r.blur()));
@@ -132,6 +135,18 @@
   }
   $('#bMute').classList.toggle('off', muted);
 
+  // light mode: the presenter slides turn light; the cinematic night scenes stay dark
+  let light = /[?&]light\b/.test(location.search) || store.get('sp-theme') === 'light';
+  function applyTheme() {
+    const s = cur();
+    stage.classList.toggle('light', light);
+    stage.classList.toggle('light-scene', light && !!s && (s.classList.contains('slide') || s.classList.contains('divider')));
+    $('#bTheme').classList.toggle('off', light);
+    $('#bTheme').setAttribute('aria-label', light ? 'Dark mode' : 'Light mode');
+  }
+  function toggleTheme() { light = !light; store.set('sp-theme', light ? 'light' : 'dark'); applyTheme(); }
+  $('#bTheme').addEventListener('click', e => { e.stopPropagation(); toggleTheme(); });
+
   // hide the cursor when idle
   let idleT;
   function wake() { document.body.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => document.body.classList.add('idle'), 2500); }
@@ -143,7 +158,7 @@
   const hooks = {};
 
   // --- intro -------------------------------------------------------------
-  hooks.city = {
+  hooks.night = {
     enter() {
       City.setCalm(false); City.fly('wide', 0); City.start();
       SFX.city(true); SFX.whoosh(2.4);
@@ -342,12 +357,7 @@
   $('#tlGood').innerHTML = [0, 1, 2].map(() => TASKS.map(([n, c]) => `<i style="flex:1;background:${c}">${n}</i>`).join('')).join('');
   const RING = ['read one sensor', 'handleVehicleEntry()', 'handleVehicleExit()', 'controlEntranceGate()', 'controlExitGate()', 'handleKeypad()', 'handleBuzzer()', 'updateLEDIndicators()', 'updateLCD()'];
   const ring = $('#ring');
-  RING.forEach((t, i) => {
-    const a = -Math.PI / 2 + i * 2 * Math.PI / RING.length, e = document.createElement('div');
-    e.className = 'ring-item'; e.textContent = t; e.style.fontSize = '16px';
-    e.style.left = (310 + 225 * Math.cos(a)) + 'px'; e.style.top = (310 + 225 * Math.sin(a)) + 'px';
-    ring.appendChild(e);
-  });
+  ring.innerHTML = RING.map(t => `<div class="ring-item">${t}</div>`).join('') + '<div class="ring-back">↻ BACK TO STEP 1 — FOREVER</div>';
   hooks.loop = {
     enter() {
       const items = $$('.ring-item', ring); let k = 0;

@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div id="stage" role="application" aria-label="Presentation. Use the arrow keys or Space to move, F for fullscreen, M to mute.">
+<div id="stage" role="application" aria-label="Presentation. Use the arrow keys or Space to move, F for fullscreen, M to mute, L for light mode.">
   <canvas id="city" aria-hidden="true"></canvas>
   <canvas id="particles" aria-hidden="true"></canvas>
   <main id="scenes">
@@ -21,12 +21,13 @@
   <div>
     <div class="ring"><i></i></div>
     <b>CLICK OR PRESS SPACE TO BEGIN</b>
-    <p>Sound on for the full experience · F fullscreen · M mute</p>
+    <p>Sound on for the full experience · F fullscreen · M mute · L light mode</p>
   </div>
 </section>
 
-<section class="scene" id="city" data-bg="city" data-title="The city" data-auto="15000" data-music="0.35">
+<section class="scene" id="night" data-bg="city" data-title="The city" data-auto="15000" data-music="0.35">
   <div class="vignette"></div>
+  <div class="vignette low" style="z-index:0"></div>
   <p class="cine low" data-at="1200" data-out="7200">As cities grow, so do the challenges of urban mobility.</p>
   <p class="cine low" data-at="9800">But what if parking could <em>think for itself?</em></p>
 </section>
@@ -100,10 +101,12 @@
 
 <section class="scene solid" id="title" data-title="Title" data-bg="dust" data-music="0.4">
   <div class="title-wrap">
+    <div class="uni" data-at="300">EGYPTIAN E-LEARNING UNIVERSITY</div>
     <h1 class="split">SMART PARKING<br>MANAGEMENT SYSTEM</h1>
     <div class="sub" data-at="2600">PROJECT 34 — EMBEDDED SYSTEMS</div>
     <div class="plat" data-at="3200">Arduino Uno R3 · simulated in Wokwi</div>
     <div class="hline"></div>
+    <div class="ta" data-at="3900">Teaching Assistant · <b>Ali Khaled</b></div>
   </div>
 </section>
 
@@ -385,10 +388,10 @@
   </header>
   <div class="grid g2" style="gap:70px">
     <div>
-      <div class="lbl"><span>Free pins on the Uno (D0/D1 kept for Serial)</span><span>16</span></div>
+      <div class="lbl"><span>Free pins (D0/D1 = Serial, A4/A5 = LCD)</span><span>16</span></div>
       <div class="hbar"><i data-w="70%"></i><span>16</span></div>
-      <div class="lbl"><span>Pins our parts need</span><span>19</span></div>
-      <div class="hbar"><i class="red" data-w="83%"></i><span>19</span></div>
+      <div class="lbl"><span>Pins our parts need (without I2C)</span><span>18</span></div>
+      <div class="hbar"><i class="red" data-w="79%"></i><span>18</span></div>
       <div class="lbl"><span>Uno pins used by the 74HC595</span><span>3 → 8 outputs</span></div>
       <div class="hbar"><i data-w="13%"></i><span>3</span></div>
     </div>
@@ -468,7 +471,7 @@ const char MENU_1[] <span class="h">PROGMEM</span> = "1 Set capacity";
     <h2>What went wrong — <em>and how we solved it.</em></h2>
   </header>
   <div class="grid g3">
-    <div class="card" data-beat="1"><span class="k">PINS</span><h3>19 needed, 16 free</h3><p>→ 74HC595 shift register.</p></div>
+    <div class="card" data-beat="1"><span class="k">PINS</span><h3>18 needed, 16 free</h3><p>→ 74HC595 shift register.</p></div>
     <div class="card" data-beat="2"><span class="k">SENSOR</span><h3>pulseIn() missed echoes</h3><p>→ custom micros() measurement.</p></div>
     <div class="card" data-beat="3"><span class="k">MEMORY</span><h3>RAM at 74%</h3><p>→ F(), PROGMEM, snprintf_P → 43%.</p></div>
     <div class="card" data-beat="4"><span class="k">SIMULATOR</span><h3>RESET pin not simulated in Wokwi</h3><p>→ "6 Restart" in the admin menu, using the watchdog.</p></div>
@@ -515,44 +518,44 @@ const char MENU_1[] <span class="h">PROGMEM</span> = "1 Set capacity";
 </section>
 
 <section class="scene solid slide" id="circuit" data-title="Circuit" data-speaker="Sohaila Hossam" data-role="HARDWARE &amp; CIRCUIT">
-  <header style="margin-bottom:10px"><span class="tag">THE CIRCUIT</span>
+  <header style="margin-bottom:6px"><span class="tag">THE CIRCUIT</span>
     <h2>Every wire <em>has a reason.</em></h2>
   </header>
-  <svg viewBox="0 0 1380 600" width="1380" height="600" aria-label="Block diagram of the circuit">
-    <g fill="none" stroke-width="2.5">
-      <path class="trace draw" style="--d:.2s" d="M560 150H330"/>
-      <path class="trace draw" style="--d:.4s" d="M560 230H330"/>
-      <path class="trace draw" style="--d:.6s" d="M560 330H330"/>
-      <path class="trace draw" style="--d:.8s" d="M560 450H330"/>
-      <path class="trace draw" style="--d:1s" d="M820 150H1050"/>
-      <path class="trace draw" style="--d:1.2s" d="M820 300H1050"/>
-      <path class="trace draw" style="--d:1.4s" d="M820 450H1050"/>
-      <path class="trace draw" style="--d:1.6s" d="M1180 380V200L310 200V170"/>
+  <svg viewBox="0 0 1400 620" width="1400" height="620" aria-label="Block diagram of the circuit">
+    <g fill="none">
+      <path class="trace draw" style="--d:.2s" d="M330 130H560"/>
+      <path class="trace draw" style="--d:.4s" d="M330 250H560"/>
+      <path class="trace draw" style="--d:.6s" d="M330 370H560"/>
+      <path class="trace draw" style="--d:.8s" d="M330 490H560"/>
+      <path class="trace draw" style="--d:1s" d="M840 130H1070"/>
+      <path class="trace draw" style="--d:1.2s" d="M840 250H1070"/>
+      <path class="trace draw" style="--d:1.4s" d="M1215 285V335"/>
+      <path class="trace draw" style="--d:1.6s" d="M840 490H1070"/>
+      <path class="trace draw" style="--d:1.9s" d="M1360 250H1388V22H12V130H40"/>
     </g>
-    <rect class="chip-body" x="560" y="90" width="260" height="420" rx="16"/>
-    <text class="chip-text" x="690" y="290" text-anchor="middle">ARDUINO</text>
-    <text class="chip-text" x="690" y="320" text-anchor="middle">UNO R3</text>
-    <g class="node-sub" style="font-size:15px;fill:#9AA6A0">
-      <text x="575" y="145">D12 D13</text><text x="575" y="225">D2–D9</text><text x="575" y="325">A4 A5</text><text x="575" y="445">A0</text>
-      <text x="805" y="145" text-anchor="end">D10 D11</text><text x="805" y="295" text-anchor="end">A1 A2 A3</text><text x="805" y="445" text-anchor="end">5V · GND</text>
+    <rect class="chip-body" x="560" y="70" width="280" height="480" rx="16"/>
+    <text class="chip-text" x="700" y="300" text-anchor="middle">ARDUINO</text>
+    <text class="chip-text" x="700" y="330" text-anchor="middle">UNO R3</text>
+    <g class="node-sub" style="font-size:16px;fill:#9AA6A0">
+      <text x="576" y="136">D12 D13</text><text x="576" y="256">D2 – D9</text><text x="576" y="376">A4 A5</text><text x="576" y="496">A0</text>
+      <text x="824" y="136" text-anchor="end">D10 D11</text><text x="824" y="256" text-anchor="end">A1 A2 A3</text><text x="824" y="496" text-anchor="end">5V · GND</text>
     </g>
-    <g>
-      <rect class="node" x="40" y="110" width="290" height="70" rx="12"/><text class="node-sub" x="185" y="153" text-anchor="middle">2× HC-SR04 · ECHO</text>
-            <rect class="node" x="40" y="215" width="290" height="70" rx="12"/><text class="node-sub" x="185" y="258" text-anchor="middle">Keypad 4x4</text>
-      <rect class="node" x="40" y="300" width="290" height="70" rx="12"/><text class="node-sub" x="185" y="343" text-anchor="middle">LCD 16x2 I2C</text>
-      <rect class="node" x="40" y="415" width="290" height="70" rx="12"/><text class="node-sub" x="185" y="458" text-anchor="middle">Buzzer</text>
-      <rect class="node" x="1050" y="110" width="290" height="70" rx="12"/><text class="node-sub" x="1195" y="153" text-anchor="middle">2× Servo (PWM)</text>
-      <rect class="node" x="1050" y="265" width="290" height="70" rx="12"/><text class="node-sub" x="1195" y="308" text-anchor="middle">74HC595</text>
-      <rect class="node" x="1050" y="415" width="290" height="70" rx="12"/><text class="node-sub" x="1195" y="458" text-anchor="middle">Power to all parts</text>
-      <rect class="node" x="1050" y="350" width="290" height="50" rx="12" style="fill:rgba(57,255,136,.08)"/><text class="node-sub" x="1195" y="382" text-anchor="middle" style="font-size:15px">Q0–Q2 LEDs · Q3/Q4 TRIG</text>
-    </g>
-    <text class="node-sub" x="445" y="192" text-anchor="middle" style="font-size:14px;fill:#39FF88">TRIG ← 74HC595 Q3/Q4</text>
+    <rect class="node" x="40" y="95" width="290" height="70" rx="12"/><text class="node-sub" x="185" y="137" text-anchor="middle">2× HC-SR04 · ECHO</text>
+    <rect class="node" x="40" y="215" width="290" height="70" rx="12"/><text class="node-sub" x="185" y="257" text-anchor="middle">Keypad 4x4</text>
+    <rect class="node" x="40" y="335" width="290" height="70" rx="12"/><text class="node-sub" x="185" y="377" text-anchor="middle">LCD 16x2 · I2C</text>
+    <rect class="node" x="40" y="455" width="290" height="70" rx="12"/><text class="node-sub" x="185" y="497" text-anchor="middle">Buzzer</text>
+    <rect class="node" x="1070" y="95" width="290" height="70" rx="12"/><text class="node-sub" x="1215" y="137" text-anchor="middle">2× Servo · PWM</text>
+    <rect class="node" x="1070" y="215" width="290" height="70" rx="12"/><text class="node-sub" x="1215" y="257" text-anchor="middle">74HC595</text>
+    <rect class="node" x="1070" y="335" width="290" height="70" rx="12" style="fill:rgba(57,255,136,.08)"/><text class="node-sub" x="1215" y="377" text-anchor="middle">3 LEDs · Q0 – Q2</text>
+    <rect class="node" x="1070" y="455" width="290" height="70" rx="12"/><text class="node-sub" x="1215" y="497" text-anchor="middle">Power to every part</text>
+    <rect x="600" y="8" width="200" height="28" style="fill:var(--bg)"/>
+    <text class="node-sub" x="700" y="28" text-anchor="middle" style="font-size:16px;fill:#39FF88">TRIG · Q3 / Q4</text>
   </svg>
 </section>
 
 <section class="scene solid slide" id="pins" data-title="Pin map" data-speaker="Sohaila Hossam" data-role="HARDWARE &amp; CIRCUIT">
   <header><span class="tag">PIN CONNECTIONS</span>
-    <h2>The full pin map — <em>matches diagram.json exactly.</em></h2>
+    <h2>Pin map — <em>exactly as in diagram.json.</em></h2>
   </header>
   <div class="grid g2" style="gap:60px">
     <table class="pins">
@@ -611,9 +614,6 @@ const char MENU_1[] <span class="h">PROGMEM</span> = "1 Set capacity";
     <li>Vehicle detection</li>
     <li>Thresholds &amp; hysteresis</li>
     <li>Counting rules</li>
-    <li>Entrance &amp; exit state machines</li>
-    <li>millis() instead of delay()</li>
-    <li>The main loop</li>
   </ol>
 </section>
 
@@ -648,7 +648,7 @@ const char MENU_1[] <span class="h">PROGMEM</span> = "1 Set capacity";
   </div>
 </section>
 
-<section class="scene solid slide" id="sm" data-title="State machine" data-speaker="Taha Ali" data-role="SOFTWARE LOGIC">
+<section class="scene solid slide" id="sm" data-title="State machine" data-speaker="Ibrahim Mohamed" data-role="SOFTWARE LOGIC">
   <header style="margin-bottom:10px"><span class="tag">STATE MACHINE · ONE PER GATE</span>
     <h2>Two gates. <em>Two independent brains.</em></h2>
   </header>
@@ -676,7 +676,7 @@ const char MENU_1[] <span class="h">PROGMEM</span> = "1 Set capacity";
   <div class="btns" style="margin-top:10px"><button class="btn" id="smOk" type="button">▶ Car with space</button><button class="btn ghost" id="smFull" type="button">▶ Car, garage full</button><span class="note" style="align-self:center;margin-left:14px">Entrance and exit each have their own Lane struct — neither reads the other's state.</span></div>
 </section>
 
-<section class="scene solid slide" id="millis" data-title="millis()" data-speaker="Taha Ali" data-role="SOFTWARE LOGIC">
+<section class="scene solid slide" id="millis" data-title="millis()" data-speaker="Ibrahim Mohamed" data-role="SOFTWARE LOGIC">
   <header><span class="tag">MILLIS() INSTEAD OF DELAY()</span>
     <h2>Never stop. <em>Never wait.</em></h2>
   </header>
@@ -684,7 +684,7 @@ const char MENU_1[] <span class="h">PROGMEM</span> = "1 Set capacity";
   <div class="tl">
     <i style="flex:6;background:#ff5a4f">delay(1000) — gate waits · sensors, keypad, LCD frozen</i><i style="flex:1;background:#9AA6A0">read</i><i style="flex:3;background:#ff5a4f">delay(500) …</i>
   </div>
-  <div class="lbl"><span>With millis(): each task does a small step and returns — about every millisecond</span><span style="color:var(--g)">✓</span></div>
+  <div class="lbl"><span>With millis(): each task does a small step and returns, then the loop starts again</span><span style="color:var(--g)">✓</span></div>
   <div class="tl" id="tlGood"></div>
 <code class="block" style="margin-top:6px"><span class="c">// non-blocking: check the clock, act only when it's time</span>
 if (<span class="h">millis()</span> - lane.stateStartMs &gt;= GATE_CLOSE_TIME_MS) {
@@ -692,15 +692,13 @@ if (<span class="h">millis()</span> - lane.stateStartMs &gt;= GATE_CLOSE_TIME_MS
 }</code>
 </section>
 
-<section class="scene solid slide" id="loop" data-title="Main loop" data-speaker="Taha Ali" data-role="SOFTWARE LOGIC">
-  <header style="margin-bottom:0"><span class="tag">THE MAIN LOOP</span></header>
-  <div class="grid" style="grid-template-columns:620px minmax(0,1fr);gap:60px;align-items:center">
-    <div class="ring-wrap" id="ring">
-      <div style="position:absolute;inset:0;display:grid;place-content:center;text-align:center"><span class="tag">loop()</span><b style="font:700 30px var(--head);margin-top:8px">runs forever</b></div>
-    </div>
+<section class="scene solid slide" id="loop" data-title="Main loop" data-speaker="Ibrahim Mohamed" data-role="SOFTWARE LOGIC">
+  <div class="grid" style="grid-template-columns:560px minmax(0,1fr);gap:80px;align-items:center;height:700px">
+    <div class="ring-wrap" id="ring"></div>
     <div>
-      <h2 style="font:700 54px/1.08 var(--head);margin:0">Nine steps. <em style="font-style:normal;color:var(--g)">Thousands of times a second.</em></h2>
-      <p class="lede">Nothing in the loop blocks, so both gates, the keypad, the buzzer and the screen all work at the same time.</p>
+      <span class="tag">THE MAIN LOOP</span>
+      <h2>Nine steps. <em>Over and over, without waiting.</em></h2>
+      <p class="lede">No step waits on another, so both gates, the keypad, the buzzer and the screen all work at the same time. The only short wait is one distance reading (at most ~17 ms).</p>
     </div>
   </div>
   <div class="foot"><span></span><span class="next">NEXT · <b>ABDULAZIZ SAMI</b></span></div>
@@ -824,11 +822,11 @@ if (<span class="h">millis()</span> - lane.stateStartMs &gt;= GATE_CLOSE_TIME_MS
      ====================================================================== -->
 <section class="scene solid" id="status" data-title="System status" data-auto="9500" data-music="0.4">
   <svg viewBox="0 0 1600 900" width="1600" height="900" style="position:absolute;inset:0" aria-hidden="true">
-    <rect class="chip-body" x="170" y="320" width="260" height="260" rx="14"/>
-    <text class="chip-text" x="300" y="458" text-anchor="middle">ATMEGA328P</text>
-    <path class="trace draw" d="M430 450H560"/>
+    <rect class="chip-body" x="190" y="320" width="260" height="260" rx="14"/>
+    <text class="chip-text" x="320" y="458" text-anchor="middle">ATMEGA328P</text>
+    <path class="trace draw" d="M450 450H590"/>
   </svg>
-  <div class="seq" style="position:absolute;left:620px;top:310px">
+  <div class="seq" style="position:absolute;left:640px;top:330px;font-size:34px;line-height:2">
     <div data-at="900">SENSOR: <span class="ok">DETECTION COMPLETE</span></div>
     <div data-at="2400">CONTROLLER: <span class="ok">DECISION MADE</span></div>
     <div data-at="3900">GATE: <span class="ok">ACCESS GRANTED</span></div>
@@ -841,16 +839,16 @@ if (<span class="h">millis()</span> - lane.stateStartMs &gt;= GATE_CLOSE_TIME_MS
   <svg class="jr" viewBox="0 0 1600 900" width="1600" height="900" style="position:absolute;inset:0;transition:opacity 1s" aria-hidden="true">
     <path class="trace" d="M800 450H1050L1130 370H1500M800 450H560L480 530H100M800 450V250L870 180V40M800 450V650L730 720V860"/>
   </svg>
-  <div class="vignette"></div>
+  <div class="vignette low"></div>
   <p class="cine low" data-at="6000">From one signal… <em>to a smarter city.</em></p>
 </section>
 
 <section class="scene solid" id="decision" data-title="The last decision" data-auto="17000" data-music="0.3">
-  <div class="grid" style="position:absolute;inset:90px 110px;grid-template-columns:900px minmax(0,1fr);gap:50px;align-items:center" id="lastPanel">
-    <svg id="lastSvg" width="900" height="460" aria-hidden="true"></svg>
+  <div class="grid" style="position:absolute;inset:0 80px;grid-template-columns:860px minmax(0,1fr);gap:50px;align-items:center;align-content:center" id="lastPanel">
+    <svg id="lastSvg" width="860" height="440" aria-hidden="true"></svg>
     <div>
       <div class="lcd"><div></div><div></div></div>
-      <div class="seq" style="margin-top:30px;font-size:22px">
+      <div class="seq" style="margin-top:30px;font-size:20px;letter-spacing:1.5px;white-space:nowrap">
         <div data-at="1500">VEHICLE DETECTED...</div>
         <div data-at="3000">CHECKING AVAILABLE SPACES...</div>
         <div data-at="4500" class="ok">SPACE AVAILABLE. ACCESS GRANTED.</div>
@@ -862,14 +860,15 @@ if (<span class="h">millis()</span> - lane.stateStartMs &gt;= GATE_CLOSE_TIME_MS
 
 <section class="scene solid" id="message" data-title="Final message" data-auto="10000" data-bg="dust" data-music="0.5">
   <p class="cine mid big" data-at="600" style="margin-top:-110px">We didn't just build a parking counter.</p>
-  <p class="cine mid big" data-at="3400" style="margin-top:10px">We built a system that <em>thinks, decides, and responds.</em></p>
+  <p class="cine mid big" data-at="3400" style="margin-top:10px;padding:0 60px;font-size:54px">We built a system that <em>thinks, decides, and responds.</em></p>
 </section>
 
 <section class="scene solid" id="thanks" data-title="Thank you" data-bg="dust" data-music="0.45">
   <div style="position:absolute;top:110px;left:0;right:0;text-align:center">
     <div class="title-wrap" style="position:static"><h1 class="split" style="font-size:110px">THANK YOU</h1></div>
     <p class="plat" data-at="1600" style="font:400 26px var(--body);color:var(--mute);margin:14px 0 0">For Your Attention</p>
-    <p class="tag" data-at="2600" style="margin-top:34px;font-size:18px">SMART PARKING MANAGEMENT SYSTEM · PROJECT 34</p>
+    <p class="tag" data-at="2600" style="margin-top:30px;font-size:18px">SMART PARKING MANAGEMENT SYSTEM · PROJECT 34</p>
+    <p class="ta" data-at="3000" style="margin:16px 0 0">Egyptian E-Learning University · Teaching Assistant: <b>Ali Khaled</b></p>
   </div>
   <div data-at="3600">
     <svg viewBox="0 0 1600 900" width="1600" height="900" style="position:absolute;inset:0" aria-hidden="true">
@@ -893,6 +892,7 @@ if (<span class="h">millis()</span> - lane.stateStartMs &gt;= GATE_CLOSE_TIME_MS
       <button type="button" id="bPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
       <button type="button" id="bNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
       <button type="button" id="bMute" aria-label="Mute"><svg class="on-i" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg><svg class="off-i" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg></button>
+      <button type="button" id="bTheme" aria-label="Light mode" title="Light / dark (L)"><svg class="on-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="off-i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
       <button type="button" id="bFull" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 00-2 2v3M21 8V5a2 2 0 00-2-2h-3M3 16v3a2 2 0 002 2h3M16 21h3a2 2 0 002-2v-3"/></svg></button>
     </div>
   </div>
